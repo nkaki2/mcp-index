@@ -1,0 +1,49 @@
+name: sync-and-publish
+
+# 日次で公式レジストリを同期し、静的サイトを GitHub Pages へ公開する。
+# 同期に失敗しても既存索引で公開を続ける (古い索引が残る形で劣化)。
+on:
+  schedule:
+    - cron: "17 18 * * *" # 毎日 18:17 UTC (03:17 JST)
+  workflow_dispatch:
+    inputs:
+      max_pages:
+        description: "レジストリ取得ページ上限 (0=無制限)"
+        default: "200"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Sync official registry (failure keeps existing index)
+        run: |
+          python3 scripts/sync_registry.py \
+            --max-pages "${{ inputs.max_pages || '200' }}" --limit 100 --interval 1
+        continue-on-error: true
+      - name: Build static site
+        run: python3 scripts/build_site.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
