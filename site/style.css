@@ -1,0 +1,26 @@
+:root{color-scheme:light dark}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;margin:0 auto;max-width:960px;padding:16px;line-height:1.6}
+h1{font-size:1.5rem;margin:.2em 0}
+.lead{margin:.4em 0}
+.warn{border:1px solid #c90;border-radius:8px;padding:8px 12px;font-size:.9rem}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0;align-items:center}
+.controls input[type=search]{flex:1 1 220px;padding:8px}
+.controls select{padding:8px}
+#count{font-size:.9rem;opacity:.8}
+.card{border:1px solid #8884;border-radius:10px;padding:12px 16px;margin:10px 0}
+.card h2{font-size:1.05rem;margin:.1em 0 .3em}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:.3em 0}
+.badge{font-size:.78rem;border:1px solid #8886;border-radius:999px;padding:1px 9px}
+.badge.key-free{border-color:#2a7}
+.badge.key-need{border-color:#c60}
+.card p{margin:.35em 0;font-size:.93rem}
+.card .label{font-weight:600}
+.card details{margin-top:.4em}
+.card pre{white-space:pre-wrap;font-size:.85rem;margin:.4em 0}
+.card a{word-break:break-all}
+footer{margin-top:32px;font-size:.85rem;opacity:.85}
+.lang-switch{display:flex;gap:6px;justify-content:flex-end;margin:.2em 0}
+.lang-switch button{padding:4px 12px;border:1px solid #8886;border-radius:999px;background:transparent;color:inherit;cursor:pointer;font-size:.85rem}
+.lang-switch button[aria-pressed="true"]{font-weight:700;border-color:currentColor}
+.card .body-note{font-size:.82rem;opacity:.75;font-style:italic}
