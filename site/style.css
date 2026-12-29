@@ -24,3 +24,27 @@ footer{margin-top:32px;font-size:.85rem;opacity:.85}
 .lang-switch button{padding:4px 12px;border:1px solid #8886;border-radius:999px;background:transparent;color:inherit;cursor:pointer;font-size:.85rem}
 .lang-switch button[aria-pressed="true"]{font-weight:700;border-color:currentColor}
 .card .body-note{font-size:.82rem;opacity:.75;font-style:italic}
+.advanced-toggle{display:flex;align-items:center;gap:6px;font-size:.9rem;cursor:pointer}
+.card .orig-title{font-size:.82rem;opacity:.7;margin:.1em 0}
+.card .entry-note{font-size:.85rem;opacity:.85;margin:.2em 0}
+.badge.entry-instant{border-color:#2a7;font-weight:700}
+.badge.entry-oauth{border-color:#48c;font-weight:700}
+.badge.entry-setup{border-color:#c60}
+.badge.verified{border-color:#2a7}
+.badge.provider-official{border-color:#2a7}
+.badge.provider-third_party{border-color:#c90}
+.badge.provider-individual{border-color:#c60}
+.badge.access-read_only{border-color:#48c}
+.badge.access-write_possible{border-color:#c33;font-weight:700}
+.badge.recheck{border-color:#c90}
+.card .privacy-notice{font-size:.85rem;margin:.2em 0;padding:6px 10px;border-left:3px solid #c90;background:#c901}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:.6em 0}
+.actions .copy-start{font-size:1rem;font-weight:700;padding:10px 18px;border-radius:999px;border:2px solid #2a7;background:#2a7;color:#fff;cursor:pointer}
+.actions .copy-app{font-size:.82rem;padding:6px 12px;border-radius:999px;border:1px solid #8886;background:transparent;color:inherit;cursor:pointer;opacity:.85}
+.actions .copy-msg{font-size:.85rem}
+@media (prefers-color-scheme:dark){.actions .copy-start{background:#1d7a52;border-color:#1d7a52}}
+.template-box{border:2px solid #2a7;border-radius:10px;padding:14px 16px;margin:12px 0}
+.template-box #copy-template{font-size:1.05rem;font-weight:700;padding:12px 22px;border-radius:999px;border:2px solid #2a7;background:#2a7;color:#fff;cursor:pointer}
+.template-box .copy-msg{font-size:.85rem;margin-left:8px}
+.template-box .template-note{font-size:.88rem;margin:.5em 0 0;opacity:.85}
+@media (prefers-color-scheme:dark){.template-box #copy-template{background:#1d7a52;border-color:#1d7a52}}

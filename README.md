@@ -1,12 +1,22 @@
 # 個人で使えるMCPサーバ一覧 (mcp-index)
 
-[English README](README.en.md)
+[English README](README.en.md) / [議論のまとめ](DISCUSSION.md)（考え方の途中経過。告知はまだしていません）
 
-個人が実際に使える公開MCPサーバを、分野・キー要否・接続方式で探せる静的索引です。
+ボタンを押して会話に貼るだけで使える公開データを集めた一覧です。
 公的データ・統計・地理・気象・学術・医療・人口・政策・選挙など、生活と調査の目的で引ける形を目指します。
 
+入り口はトップ最上部の「定型文をコピー」ボタンです。定型文をAIエージェントの
+チャット欄に貼ると、エージェントが軽量一覧 `llms.txt`（英語版は `llms.en.txt`）を読み、
+何を調べたいか聞いて、候補を3つまで提案します。`llms.txt` は `scripts/build_site.py` が
+人手注釈60件から自動生成します（機械層は未確認で件数も多いため含めません）。
+トップの初期表示は「そのまま会話でOK」（登録不要でつながるもの）だけです。
+カードの主ボタン「はじめる（会話文をコピー）」を押すと、接続先と「何ができるか選択肢で提案して」
+という一文がコピーされるので、そのままAIエージェントのチャット欄に貼ってください。
+ログインだけ必要なもの、事前準備が必要なものは「上級者向け」トグルで表示します。
+よく使うものは、副ボタンで専用画面（ミニアプリ）を作ってもらう会話文もコピーできます。
+
 サイトUIは日本語／英語切り替え可能です（既定は日本語。ヘッダの切り替えボタン、`?lang=en`、`en.html` で英語表示）。
-人手注釈の本文は日本語のままで、英語表示時は項目名と分野・キー要否・接続方式のラベルだけを英語化し、
+人手注釈の本文は日本語のままで、英語表示時は日常語タイトルとラベルだけを英語化し、
 注釈本文が日本語である旨を表示します（全文翻訳はしません）。
 
 ## 二層構成
@@ -46,6 +56,15 @@
 人手層の原型は調査メモ `mcp-servers-personal-2026-12-27.md`（60項目）です。
 `scripts/parse_annotations.py` が見出し `### N-M. タイトル【種別】` ごとに項目化し、
 提供者／できること／接続方式／APIキー／Muse見込み／出典 を抽出して `data/annotations.json` を生成します。
+続けて `scripts/enrich_annotations.py` が一般向けフィールド
+（`plain_title` / `plain_title_en`、`connect_url`、`entry_level` = instant/oauth/setup、
+`muse_status` = verified/likely/untested、`starter_prompts`）と安全表示フィールド
+（`provider_type` = official/third_party/individual、
+`access_scope` = read_only/write_possible、`privacy_notice` / `privacy_notice_en`、
+確認済みのみ `verified_at` / `verified_endpoint` / `verified_repo_url`、`recheck_required`）を追加します。
+instant は「登録不要＋接続先URLが単一で明確」なものだけとし、複数サーバのまとめ項目は setup とします。
+提供元と操作範囲は保守的に判定し、分からないものは third_party / write_possible に寄せます。
+公式レジストリに掲載されているだけでは、公式・安全・読み取り専用とは判定しません。
 
 注釈を追加・修正するときの約束:
 

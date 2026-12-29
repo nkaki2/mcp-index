@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>個人で使えるMCPサーバ一覧</title>
-<meta name="description" content="個人が実際に使える公開MCPサーバを、分野・キー要否・接続方式で探せる静的索引。人手注釈と公式レジストリ同期の二層構成。">
+<meta name="description" content="ボタンを押して会話に貼るだけで使える公開データを集めた一覧。設定や会員登録はいりません。">
 <link rel="alternate" hreflang="ja" href="./">
 <link rel="alternate" hreflang="en" href="./?lang=en">
 <link rel="stylesheet" href="style.css">
@@ -16,35 +16,25 @@
     <button id="lang-en" type="button" aria-pressed="false">English</button>
   </div>
   <h1 id="site-title">個人で使えるMCPサーバ一覧</h1>
-  <p class="lead" id="lead">公的データ・統計・地理・気象・学術・医療など、個人が実際に使える公開MCPサーバの索引です。
-  人手で確認した注釈（キー入手方法・個人利用可否）と、公式MCPレジストリの機械同期を二層で表示します。</p>
-  <p class="warn" id="warn">注意: キー要否・接続方式の機械判定は server.json の自己申告に基づきます（OAuth型は「不要」と誤判定しうる）。
-  接続前に提供者と利用規約を確認してください。自分のAPIキー／アプリケーションIDを第三者のリモートサーバへ渡さないでください。
-  本サイトはキー預かり・代理取得・接続仲介を行いません。</p>
+  <p class="lead" id="lead">下のボタンを押して、定型文をAIエージェントのチャット欄に貼るだけで使えます。難しい設定や会員登録はいりません。何を調べたいかは、貼ったあとに聞かれます。</p>
+  <div class="template-box">
+    <button id="copy-template" type="button">定型文をコピー</button>
+    <span class="copy-msg" id="template-msg" role="status"></span>
+    <p class="template-note" id="template-note">貼ると、エージェントが一覧を読んで候補を提案します。下の一覧から直接選ぶこともできます。</p>
+  </div>
+  <p class="warn" id="warn">登録不要のものだけを最初に表示しています。データは提供元から直接取得するので安心です。自分の鍵（キーやID）を知らない相手の画面に貼らないでください。</p>
 </header>
 
 <section class="controls" id="controls" aria-label="検索と絞り込み">
   <input id="q" type="search" placeholder="名前・説明・提供者で検索" aria-label="検索">
-  <select id="layer" aria-label="層">
-    <option value="">すべての層</option>
-    <option value="annotation">人手注釈のみ</option>
-    <option value="registry">公式レジストリ同期のみ</option>
-  </select>
   <select id="category" aria-label="分野"><option value="">すべての分野</option></select>
-  <select id="key" aria-label="キー要否">
-    <option value="">キー要否: すべて</option>
-    <option value="不要">キー不要</option>
-    <option value="必要">キー必要</option>
-    <option value="任意/未確認">任意/未確認</option>
-    <option value="未確認">未確認</option>
+  <select id="entry" aria-label="始めやすさ">
+    <option value="">始めやすさ: すべて</option>
+    <option value="instant">そのまま会話でOK</option>
+    <option value="oauth">ログインだけ必要</option>
+    <option value="setup">事前準備あり</option>
   </select>
-  <select id="transport" aria-label="接続方式">
-    <option value="">接続方式: すべて</option>
-    <option value="リモートHTTP">リモートHTTP</option>
-    <option value="ローカル実行">ローカル実行</option>
-    <option value="リモート/ローカル両方">両方</option>
-    <option value="未確認">未確認</option>
-  </select>
+  <label class="advanced-toggle"><input id="advanced" type="checkbox"> <span id="advanced-label">上級者向け・事前準備が必要なものも表示</span></label>
   <span id="count" role="status"></span>
 </section>
 
