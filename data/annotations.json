@@ -53,7 +53,8 @@
       "transport_detail_en": "Local execution (clone from GitHub and register in a Python 3.10+ environment)",
       "key_detail_en": "Required. Apply to use the Real Estate Information Library API: https://www.reinfolib.mlit.go.jp/api/request/ . Screening results are notified by email, as a guide within 5 business days after application. Free of charge. An individual category is available.",
       "muse_outlook_en": "As it is a locally executed type, installation on the VM and verification of key handover are needed. Applied (2026-12-27, individual / other) and waiting for the key to arrive.",
-      "notes_en": ""
+      "notes_en": "",
+      "hosting": "local"
     },
     {
       "id": "1-2",
@@ -102,7 +103,8 @@
       "transport_detail_en": "Local stdio (clone and register)",
       "key_detail_en": "Required. Issued when you register an application after registering an account on the platform. Screening period and fees are not clearly stated (unconfirmed). Personal use appears to be allowed, but this is not confirmed in writing.",
       "muse_outlook_en": "Local type; installation and verification of key handover are needed.",
-      "notes_en": ""
+      "notes_en": "",
+      "hosting": "local"
     },
     {
       "id": "1-3",
@@ -151,7 +153,8 @@
       "transport_detail_en": "Remote HTTP `https://api.plateauview.mlit.go.jp/mcp`",
       "key_detail_en": "Not required (explicitly stated as no authentication). Free. Personal use allowed.",
       "muse_outlook_en": "High (registration only).",
-      "notes_en": ""
+      "notes_en": "",
+      "hosting": "hosted"
     },
     {
       "id": "1-4",
@@ -198,7 +201,8 @@
       "transport_detail_en": "Self-hosted Streamable HTTP (local startup; there is no remote endpoint hosted by the Digital Agency)",
       "key_detail_en": "Not required. MIT license, free. Personal use allowed.",
       "muse_outlook_en": "Local startup type; verification of execution inside the VM is needed.",
-      "notes_en": ""
+      "notes_en": "",
+      "hosting": "both"
     },
     {
       "id": "1-5",
@@ -245,7 +249,8 @@
       "transport_detail_en": "Local stdio by default (HTTP mode has no authentication implemented and is experimental, for a single user)",
       "key_detail_en": "Not required. Free. Personal use allowed.",
       "muse_outlook_en": "Local type; verification is needed.",
-      "notes_en": ""
+      "notes_en": "",
+      "hosting": "local"
     },
     {
       "id": "1-6",
@@ -294,7 +299,8 @@
       "transport_detail_en": "Local stdio (Python version / JS version). The JS Streamable HTTP sample omits authentication and HTTPS and assumes a local network.",
       "key_detail_en": "Not required. The JAXA Earth API is explicitly stated to be free with no registration, key, or usage limit (terms of use for each dataset and attribution are required). Personal use allowed.",
       "muse_outlook_en": "Local type; verification is needed.",
-      "notes_en": ""
+      "notes_en": "",
+      "hosting": "local"
     },
     {
       "id": "1-7",
@@ -344,7 +350,8 @@
       "transport_detail_en": "Local stdio (SSE also selectable)",
       "key_detail_en": "An e-Stat application ID is required. Issued on My Page after user registration; free, and personal use is explicitly allowed in the official guide. No published screening period could be confirmed. Guide: https://www.e-stat.go.jp/api/api-info/api-guide . Transferring or lending the ID to a third party is prohibited by the terms, so avoid passing your own ID to a remote third-party server; it is safer to use your own ID with the local type.",
       "muse_outlook_en": "Local type + environment-variable key; verification of handover is needed.",
-      "notes_en": ""
+      "notes_en": "",
+      "hosting": "local"
     },
     {
       "id": "1-8",
@@ -392,7 +399,8 @@
       "transport_detail_en": "Remote HTTP `https://mcp.n-3.ai/mcp?...`",
       "key_detail_en": "User-side credentials are said not to be required, but which application ID is used to make the calls is unconfirmed. Publicly available free of charge, beta version. Whether personal use is allowed is not explicitly stated (unconfirmed).",
       "muse_outlook_en": "Connecting itself is easy, but caution is needed because how the ID is handled is unconfirmed.",
-      "notes_en": ""
+      "notes_en": "",
+      "hosting": "hosted"
     },
     {
       "id": "1-9",
@@ -445,7 +453,8 @@
       "transport_detail_en": "Local stdio (clone and register)",
       "key_detail_en": "Mostly not required. e-Stat requires `ESTAT_APP_ID` and EDINET requires an EDINET key. Both can be obtained free of charge.",
       "muse_outlook_en": "Local type; verification of key handover is needed. As an integrated type it is convenient as a first one, but reviewing the code is a prerequisite.",
-      "notes_en": ""
+      "notes_en": "",
+      "hosting": "local"
     },
     {
       "id": "1-10",
@@ -498,7 +507,8 @@
       "transport_detail_en": "Remote HTTP (just add the URL to your settings; e.g. `https://hojokin-mcp.plus-synergy.workers.dev/mcp`)",
       "key_detail_en": "Not required for the free endpoints (limit of 10 calls per minute per IP). An Apify Store version for commercial use ($0.02 / call).",
       "muse_outlook_en": "Connecting is easy, but caution is needed regarding search contents passing through the server and continuity.",
-      "notes_en": ""
+      "notes_en": "",
+      "hosting": "hosted"
     },
     {
       "id": "1-11",
@@ -549,7 +559,8 @@
       "transport_detail_en": "jma-data-mcp is local stdio (started from GitHub with uvx). tenki is remote HTTP `https://tenki.2-38.com/mcp`.",
       "key_detail_en": "Neither requires a key; both are free. Publishing the retrieved data as your own forecast or warning is not permitted due to restrictions under the Meteorological Service Act. Attribution is required. Personal use allowed.",
       "muse_outlook_en": "tenki is registration only. jma-data-mcp is a local type and reviewing the code is a prerequisite (fetches directly from master).",
-      "notes_en": ""
+      "notes_en": "",
+      "hosting": "both"
     },
     {
       "id": "1-12",
@@ -598,7 +609,8 @@
       "transport_detail_en": "Local stdio",
       "key_detail_en": "A CiNii Web API application ID (appid) is required. Registration: https://support.nii.ac.jp/ja/cinii/api/developer . Free. No published screening period could be confirmed. The same ID can also be used for the KAKEN API. For commercial use, contact NII in advance. Lending the appid to a third party is prohibited by the terms. Personal use appears to be allowed (not confirmed in writing).",
       "muse_outlook_en": "Local type + key; verification is needed.",
-      "notes_en": ""
+      "notes_en": "",
+      "hosting": "local"
     },
     {
       "id": "1-13",
@@ -647,7 +659,8 @@
       "transport_detail_en": "Local stdio (Node.js 18 or later, `npx -y jp-lit-mcp`)",
       "key_detail_en": "`CINII_RESEARCH_APP_ID` is used for CiNii / KAKEN-related tools (whether it is required is unconfirmed). Free. Personal use is not explicitly stated (unconfirmed). Users need to check the terms of use of each database themselves.",
       "muse_outlook_en": "Local type; verification is needed.",
-      "notes_en": ""
+      "notes_en": "",
+      "hosting": "local"
     },
     {
       "id": "1-14",
@@ -695,7 +708,8 @@
       "transport_detail_en": "Local stdio",
       "key_detail_en": "Not required (the NDL search API has no authentication). Free. For continuous use, notifying contact details and purpose of use is suggested (welcomed, not required), and use involving revenue is said to require a formal application. Personal use allowed (within a non-profit scope).",
       "muse_outlook_en": "Local type; verification is needed.",
-      "notes_en": ""
+      "notes_en": "",
+      "hosting": "local"
     },
     {
       "id": "1-15",
@@ -745,7 +759,8 @@
       "transport_detail_en": "Remote HTTP `https://japan-parliament.caseyjhand.com/mcp` or local stdio",
       "key_detail_en": "Not required, free. Personal use allowed (when quoting, give attribution, keep a link to the original text, and state that it has been edited).",
       "muse_outlook_en": "The remote type is registration only. Search contents pass through the operator's server.",
-      "notes_en": ""
+      "notes_en": "",
+      "hosting": "both"
     },
     {
       "id": "1-16",
@@ -794,7 +809,8 @@
       "transport_detail_en": "Remote HTTP `https://seiji-db.jp/mcp`",
       "key_detail_en": "Said to require no login. Publicly available free of charge. Details of personal-use conditions are unconfirmed.",
       "muse_outlook_en": "Expected to be connectable with registration only.",
-      "notes_en": ""
+      "notes_en": "",
+      "hosting": "hosted"
     },
     {
       "id": "1-17",
@@ -842,7 +858,8 @@
       "transport_detail_en": "Remote HTTP `https://jp-election-mcp.pages.dev/mcp`",
       "key_detail_en": "Whether a key is required is unconfirmed. Shown as free. Personal-use conditions are unconfirmed.",
       "muse_outlook_en": "Unconfirmed (the contents need to be verified first).",
-      "notes_en": ""
+      "notes_en": "",
+      "hosting": "hosted"
     },
     {
       "id": "1-18",
@@ -895,7 +912,8 @@
       "transport_detail_en": "",
       "key_detail_en": "",
       "muse_outlook_en": "The Bank of Japan one is remote registration only. The others are local types and verification is needed.",
-      "notes_en": "- jstage-mcp (ckgerteis): Search papers published on J-STAGE. Local stdio, no key required, free. The README states that commercial use requires a registration application to JST. Personal use allowed (non-commercial). Source: https://mcprepository.com/ckgerteis/jstage-mcp\n- e-gov-law-mcp (kannkyo): Retrieve lists of laws and regulations, amendment histories, and full texts via the e-Gov Laws API v2. Local stdio, no key required, free of charge, attribution required. Personal use allowed. Source: https://zenn.dev/kannkyo/articles/e-gov-law-mcp-server-guide\n- bank-of-japan-mcp-server (cyanheads): Search and retrieve all 50 Bank of Japan time-series statistics databases, the Tankan survey, and the policy interest rate. Remote HTTP `https://bank-of-japan.caseyjhand.com/mcp` or local stdio, no key required, free. Personal use allowed. Source: https://npm.io/package/@cyanheads/bank-of-japan-mcp-server"
+      "notes_en": "- jstage-mcp (ckgerteis): Search papers published on J-STAGE. Local stdio, no key required, free. The README states that commercial use requires a registration application to JST. Personal use allowed (non-commercial). Source: https://mcprepository.com/ckgerteis/jstage-mcp\n- e-gov-law-mcp (kannkyo): Retrieve lists of laws and regulations, amendment histories, and full texts via the e-Gov Laws API v2. Local stdio, no key required, free of charge, attribution required. Personal use allowed. Source: https://zenn.dev/kannkyo/articles/e-gov-law-mcp-server-guide\n- bank-of-japan-mcp-server (cyanheads): Search and retrieve all 50 Bank of Japan time-series statistics databases, the Tankan survey, and the policy interest rate. Remote HTTP `https://bank-of-japan.caseyjhand.com/mcp` or local stdio, no key required, free. Personal use allowed. Source: https://npm.io/package/@cyanheads/bank-of-japan-mcp-server",
+      "hosting": "both"
     },
     {
       "id": "1-19",
@@ -946,7 +964,8 @@
       "transport_detail_en": "",
       "key_detail_en": "",
       "muse_outlook_en": "gBizINFO is registration only. EDINET is a local type + key and verification is needed.",
-      "notes_en": "- edinet-mcp (ajtgjmdjp): Search companies in EDINET filings and retrieve financial statements in structured form. Local execution. An EDINET API key is required (create an account → multi-factor authentication by phone number → register contact details, then it is displayed on screen; free, personal use allowed). Source: https://pypi.org/project/edinet-mcp/\n- Pipeworx gbizinfo: Company profiles, government procurement, subsidies, patents, financials, etc., keyed by corporate number. Remote HTTP `https://gateway.pipeworx.io/gbizinfo/mcp`. The gateway-side key substitutes, so your own key is optional. You can register for your own token free of charge at https://info.gbiz.go.jp/hojin/various_registration/form (an individual-user category is available; screening period unconfirmed). Via the gateway, search contents pass through a third-party server. Source: https://agentok.jp/services/gbizinfo"
+      "notes_en": "- edinet-mcp (ajtgjmdjp): Search companies in EDINET filings and retrieve financial statements in structured form. Local execution. An EDINET API key is required (create an account → multi-factor authentication by phone number → register contact details, then it is displayed on screen; free, personal use allowed). Source: https://pypi.org/project/edinet-mcp/\n- Pipeworx gbizinfo: Company profiles, government procurement, subsidies, patents, financials, etc., keyed by corporate number. Remote HTTP `https://gateway.pipeworx.io/gbizinfo/mcp`. The gateway-side key substitutes, so your own key is optional. You can register for your own token free of charge at https://info.gbiz.go.jp/hojin/various_registration/form (an individual-user category is available; screening period unconfirmed). Via the gateway, search contents pass through a third-party server. Source: https://agentok.jp/services/gbizinfo",
+      "hosting": "both"
     },
     {
       "id": "1-20",
@@ -994,7 +1013,8 @@
       "transport_detail_en": "",
       "key_detail_en": "",
       "muse_outlook_en": "Many points are unconfirmed; individual verification is needed.",
-      "notes_en": "- jp-local-opendata-mcp: Cross-search and preview of the Sendai City / Miyagi Prefecture joint portal, the Tokyo Metropolitan open data catalog, etc. (read-only). Connection method, whether a key is required, and personal use are unconfirmed. Source: https://lobehub.com/mcp/torotougai-jp-local-opendata-mcp\n- LocalGov.jp MCP: Search over 20,000 subsidies from the national government and 1,627 municipalities (including municipal subsidies not listed on J-Grants). Local stdio. Within the free tools, no key appears to be required, but details of the pricing tiers are unconfirmed. Source: https://github.com/localgov-jp/localgov-mcp-server\n- No MCP published by a local government itself could be confirmed in this survey (for Tokyo, only a hackathon-proposal-stage example)."
+      "notes_en": "- jp-local-opendata-mcp: Cross-search and preview of the Sendai City / Miyagi Prefecture joint portal, the Tokyo Metropolitan open data catalog, etc. (read-only). Connection method, whether a key is required, and personal use are unconfirmed. Source: https://lobehub.com/mcp/torotougai-jp-local-opendata-mcp\n- LocalGov.jp MCP: Search over 20,000 subsidies from the national government and 1,627 municipalities (including municipal subsidies not listed on J-Grants). Local stdio. Within the free tools, no key appears to be required, but details of the pricing tiers are unconfirmed. Source: https://github.com/localgov-jp/localgov-mcp-server\n- No MCP published by a local government itself could be confirmed in this survey (for Tokyo, only a hackathon-proposal-stage example).",
+      "hosting": "local"
     },
     {
       "id": "1-21",
@@ -1042,7 +1062,8 @@
       "transport_detail_en": "Local HTTP (start it locally at `http://localhost:3001/mcp`)",
       "key_detail_en": "Whether a key is required is unconfirmed. Personal use is also not explicitly stated (follow the GSI tile terms of use, such as giving attribution).",
       "muse_outlook_en": "Locally launched type; verification is needed.",
-      "notes_en": ""
+      "notes_en": "",
+      "hosting": "local"
     },
     {
       "id": "1-22",
@@ -1092,7 +1113,8 @@
       "key_detail_en": "Not a key but account linking. The registration URL and whether there is any screening are unconfirmed. Free of charge (with rate limits). It is presented as being for library users, librarians, and researchers, and personal use is envisaged. Explicit wording in the terms of use is unconfirmed.",
       "muse_outlook_en": "High, if the OAuth linking format fits.",
       "notes_en": "",
-      "source_en": "https://calil.jp/ai/overview/ ／ Technical specification https://calil.jp/ai/spec/"
+      "source_en": "https://calil.jp/ai/overview/ ／ Technical specification https://calil.jp/ai/spec/",
+      "hosting": "hosted"
     },
     {
       "id": "1-23",
@@ -1141,7 +1163,8 @@
       "transport_detail_en": "Remote HTTP `https://gateway.pipeworx.io/odpt/mcp` or local stdio",
       "key_detail_en": "Optional. Anonymous use is said to be 50 times per day, and 200 times per day with a free account (secondary information). Search contents pass through the Pipeworx server. Explicit mention of personal use is unconfirmed.",
       "muse_outlook_en": "Remote registration only.",
-      "notes_en": ""
+      "notes_en": "",
+      "hosting": "both"
     },
     {
       "id": "1-24",
@@ -1188,7 +1211,8 @@
       "transport_detail_en": "Local stdio (Node.js 18 or later)",
       "key_detail_en": "No explicit statement on whether a key is required could be confirmed; unconfirmed. Explicit mention of personal use is also unconfirmed.",
       "muse_outlook_en": "Safer to hold off until compliance with the terms can be confirmed.",
-      "notes_en": ""
+      "notes_en": "",
+      "hosting": "local"
     },
     {
       "id": "2-1",
@@ -1237,7 +1261,8 @@
       "transport_detail_en": "Remote HTTP `https://cmr.earthdata.nasa.gov/mcp/v1`",
       "key_detail_en": "No mention of authentication in the README. Whether it is required is unconfirmed. Explicit wording on whether personal use is permitted is also unconfirmed.",
       "muse_outlook_en": "If no authentication is required, registration only. Actually confirming whether it is required comes first.",
-      "notes_en": ""
+      "notes_en": "",
+      "hosting": "hosted"
     },
     {
       "id": "2-2",
@@ -1285,7 +1310,8 @@
       "transport_detail_en": "Remote HTTP `https://mcp.ecmwf.int`",
       "key_detail_en": "Not required; explicitly stated that no account is needed. Free. Personal use permitted. However, there is a warning that it must not be used operationally and is not an official warning.",
       "muse_outlook_en": "High (registration only).",
-      "notes_en": ""
+      "notes_en": "",
+      "hosting": "hosted"
     },
     {
       "id": "2-3",
@@ -1335,7 +1361,8 @@
       "transport_detail_en": "Remote HTTP (public endpoint `https://maimcpext.worldbank.org/ext/data360/mcp`) / self-hosted (local HTTP / SSE, PyPI `data360-mcp`)",
       "key_detail_en": "No mention of a key in the self-hosted setup instructions. For the public endpoint, there is a statement that a Bearer token or Azure AD credentials may be required, and whether an individual can use it without authentication is unconfirmed (there are third-party reports of having used it without authentication). Personal use is possible for the self-hosted version; the conditions for the public endpoint are unconfirmed.",
       "muse_outlook_en": "The self-hosted version is a local type and needs verification. For the public endpoint, actually confirming the authentication conditions comes first.",
-      "notes_en": ""
+      "notes_en": "",
+      "hosting": "both"
     },
     {
       "id": "2-4",
@@ -1384,7 +1411,8 @@
       "transport_detail_en": "Remote HTTP `https://mcp.stlouisfed.org`",
       "key_detail_en": "No FRED API key is required. Instead, a free \"FRED MCP Connector account\" is required (separate from an existing FRED account; register anew on the Okta screen when connecting and agree to the terms. No mention of a screening period). Personal use permitted, explicitly stated to be free.",
       "muse_outlook_en": "Verification is needed as to whether the Okta registration format fits as OAuth.",
-      "notes_en": ""
+      "notes_en": "",
+      "hosting": "hosted"
     },
     {
       "id": "2-5",
@@ -1433,7 +1461,8 @@
       "transport_detail_en": "Remote HTTP `https://mcp.openalex.org/mcp`",
       "key_detail_en": "Login to openalex.org via OAuth 2.1 is required. Queries run against your own OpenAlex API key / budget, and a free key provides $1 worth of usage per day. Account creation is free and takes about 30 seconds, activated after email verification. Apply at https://openalex.org/settings/api . Usage beyond the allowance is paid. Personal use permitted.",
       "muse_outlook_en": "High, if the OAuth format fits.",
-      "notes_en": ""
+      "notes_en": "",
+      "hosting": "hosted"
     },
     {
       "id": "2-6",
@@ -1483,7 +1512,8 @@
       "transport_detail_en": "Remote HTTP `https://www.ncbi.nlm.nih.gov/research/cog/mcp`",
       "key_detail_en": "No mention of authentication on the official page. Whether it is required is unconfirmed. Explicit wording in the terms on personal use is also unconfirmed.",
       "muse_outlook_en": "If no authentication is required, registration only.",
-      "notes_en": ""
+      "notes_en": "",
+      "hosting": "hosted"
     },
     {
       "id": "2-7",
@@ -1531,7 +1561,8 @@
       "transport_detail_en": "Remote HTTP `https://wd-mcp.wmcloud.org/mcp/`",
       "key_detail_en": "Not required, free. Explicit mention of whether personal use is permitted is unconfirmed (publicly available without a key).",
       "muse_outlook_en": "High (registration only).",
-      "notes_en": ""
+      "notes_en": "",
+      "hosting": "hosted"
     },
     {
       "id": "2-8",
@@ -1579,7 +1610,8 @@
       "transport_detail_en": "Remote HTTP `https://enterprise.wikimedia.com/mcp`",
       "key_detail_en": "Not required, no account needed, read-only. Personal use permitted.",
       "muse_outlook_en": "High, but use is limited to documentation reference.",
-      "notes_en": ""
+      "notes_en": "",
+      "hosting": "hosted"
     },
     {
       "id": "2-9",
@@ -1631,7 +1663,8 @@
       "transport_detail_en": "Remote HTTP `https://api.datacommons.org/mcp`",
       "key_detail_en": "Required, free. Apply at https://apikeys.datacommons.org for `api.datacommons.org` and send it in the `X-API-Key` header. No mention of a screening period = unconfirmed. Personal use permitted.",
       "muse_outlook_en": "Sending the API key in a header is expected to be manageable with the secure vault.",
-      "notes_en": ""
+      "notes_en": "",
+      "hosting": "hosted"
     },
     {
       "id": "2-10",
@@ -1680,7 +1713,8 @@
       "transport_detail_en": "Local execution (Docker and Node 18+ required). No official public remote endpoint could be confirmed.",
       "key_detail_en": "`CENSUS_API_KEY` required, free. Apply at https://api.census.gov/data/key_signup.html . After submitting the form, the key and an activation link arrive by email. No explicit mention of a screening period. The official guide states that the email address must have a .com / .net / .org / .gov / .edu extension. Personal use permitted. Setup is fairly heavy.",
       "muse_outlook_en": "Local type + Docker; installation verification is needed.",
-      "notes_en": ""
+      "notes_en": "",
+      "hosting": "local"
     },
     {
       "id": "2-11",
@@ -1729,7 +1763,8 @@
       "transport_detail_en": "Remote HTTP (hosted endpoint `https://mapstools.googleapis.com/mcp` confirmed via secondary information)",
       "key_detail_en": "Required. Secondary information confirmed a method of enabling the API in a billing-enabled Google Cloud project and sending an API key in a header. The application URL and screening period are unconfirmed. Essentials is free up to 10,000 requests per month, $7 per 1,000 beyond that. Pro is free up to 5,000 per month, $14 per 1,000 beyond that (confirmed on the official page). Explicit mention of whether personal use is permitted is unconfirmed. Note that billing registration is required even within the free allowance.",
       "muse_outlook_en": "The key format is expected to be manageable, but deciding on the premise of a billing account comes first.",
-      "notes_en": ""
+      "notes_en": "",
+      "hosting": "hosted"
     },
     {
       "id": "2-12",
@@ -1777,7 +1812,8 @@
       "transport_detail_en": "Remote HTTP `https://mcp.mapbox.com/mcp` (OAuth authentication on first use) / local stdio (npm `@mapbox/mcp-server`, Node.js 22.15 or later)",
       "key_detail_en": "Required (Mapbox Access Token). Create a free account and copy it from the Access Tokens page. Screening period is unconfirmed. Pricing follows the usual Mapbox API structure (specific free allowance values are unconfirmed). Explicit mention of whether personal use is permitted is unconfirmed.",
       "muse_outlook_en": "High, if the OAuth / token format fits.",
-      "notes_en": ""
+      "notes_en": "",
+      "hosting": "both"
     },
     {
       "id": "2-13",
@@ -1831,7 +1867,8 @@
       "transport_detail_en": "",
       "key_detail_en": "",
       "muse_outlook_en": "Remote types are registration only. Local types need verification.",
-      "notes_en": "- NWS Weather MCP Server (cyanheads): forecasts, alerts, and observations for the United States. Remote HTTP `https://nws.caseyjhand.com/mcp` or local stdio. No key required (the NWS API is free and requires no key). Personal use permitted; coverage is limited to within the United States and U.S. territories. Source https://lightnow.ai/servers/io.github.cyanheads/nws-weather-mcp-server\n- USGS Earthquakes MCP (olyport) / Earthquake MCP Server (cyanheads): search the USGS earthquake catalogue. Remote HTTP `https://mcp.olyport.com/earthquake/mcp`, etc. No key required. Personal use permitted. Source https://mcpbeat.com/mcp-servers/olyport/earthquake/\n- NASA-MCP-server (ProgramComputer): many APIs from api.nasa.gov and JPL (APOD, near-Earth objects, Mars rovers, space weather, FIRMS, etc.). Local stdio. A key is required for some tools only. Free key application https://api.nasa.gov/ (registration is quick; default 1,000 requests/hour. DEMO_KEY is 30/hour and 50/day). Personal use permitted. Source https://model-hardware-standard.com/mcp/nasa-mcp-server\n- copernicus-mcp: search and download from Copernicus Marine and Climate Data Store services (ERA5 reanalysis, CAMS, floods, etc.). Local stdio. A free upstream account is required (personal access token at CDS https://cds.climate.copernicus.eu/ , CMEMS https://data.marine.copernicus.eu/register . Screening period unconfirmed). Personal use permitted. Source https://pypi.org/project/copernicus-mcp/\n- Open-Meteo MCP Server (cyanheads): weather forecasts worldwide (up to 16 days), past weather from 1940, air quality, marine conditions, floods, seasonal forecasts, elevation, etc. Remote HTTP `https://open-meteo.caseyjhand.com/mcp` or local stdio. No key required (non-commercial). Commercial use requires a paid Open-Meteo tier. With the remote type, search contents pass through the operator's server. Source https://lightnow.ai/servers/io.github.cyanheads/open-meteo-mcp-server"
+      "notes_en": "- NWS Weather MCP Server (cyanheads): forecasts, alerts, and observations for the United States. Remote HTTP `https://nws.caseyjhand.com/mcp` or local stdio. No key required (the NWS API is free and requires no key). Personal use permitted; coverage is limited to within the United States and U.S. territories. Source https://lightnow.ai/servers/io.github.cyanheads/nws-weather-mcp-server\n- USGS Earthquakes MCP (olyport) / Earthquake MCP Server (cyanheads): search the USGS earthquake catalogue. Remote HTTP `https://mcp.olyport.com/earthquake/mcp`, etc. No key required. Personal use permitted. Source https://mcpbeat.com/mcp-servers/olyport/earthquake/\n- NASA-MCP-server (ProgramComputer): many APIs from api.nasa.gov and JPL (APOD, near-Earth objects, Mars rovers, space weather, FIRMS, etc.). Local stdio. A key is required for some tools only. Free key application https://api.nasa.gov/ (registration is quick; default 1,000 requests/hour. DEMO_KEY is 30/hour and 50/day). Personal use permitted. Source https://model-hardware-standard.com/mcp/nasa-mcp-server\n- copernicus-mcp: search and download from Copernicus Marine and Climate Data Store services (ERA5 reanalysis, CAMS, floods, etc.). Local stdio. A free upstream account is required (personal access token at CDS https://cds.climate.copernicus.eu/ , CMEMS https://data.marine.copernicus.eu/register . Screening period unconfirmed). Personal use permitted. Source https://pypi.org/project/copernicus-mcp/\n- Open-Meteo MCP Server (cyanheads): weather forecasts worldwide (up to 16 days), past weather from 1940, air quality, marine conditions, floods, seasonal forecasts, elevation, etc. Remote HTTP `https://open-meteo.caseyjhand.com/mcp` or local stdio. No key required (non-commercial). Commercial use requires a paid Open-Meteo tier. With the remote type, search contents pass through the operator's server. Source https://lightnow.ai/servers/io.github.cyanheads/open-meteo-mcp-server",
+      "hosting": "both"
     },
     {
       "id": "2-14",
@@ -1884,7 +1921,8 @@
       "transport_detail_en": "",
       "key_detail_en": "",
       "muse_outlook_en": "All are local types; installation and code review are prerequisites.",
-      "notes_en": "- find-research-papers-mcp (surendranb): cross-search arXiv, OpenAlex, Crossref, PubMed, Semantic Scholar, etc., resolve papers from DOIs, etc., references and citations, and retraction checks. Local stdio. No mandatory key (an optional Semantic Scholar key relaxes rate limits. However, there is secondary information that key applications from free email domains are no longer accepted, so it may not be obtainable with a personal Gmail, etc.). PyPI states that anonymous telemetry is enabled by default. Explicit mention of personal use is unconfirmed. Source https://github.com/surendranb/find-research-papers-mcp\n- Crossref MCP Server (SMABoundless and others): academic metadata search, DOI lookup, RIS / BibTeX output. Local stdio. No key required (polite pool with email configured). Personal use permitted. Source https://pypi.org/project/crossref-mcp/\n- Semantic Scholar MCP Server (hy20191108 and others): search papers, authors, citations, and recommendations. Local stdio. Key is optional (without one, frequent 429s under the shared rate limit are said to occur). Free key application https://www.semanticscholar.org/product/api . Screening period is not published. Whether applications from free email are accepted is unconfirmed. Source https://github.com/hy20191108/semantic-scholar-mcp\n- arXiv MCP Server (blazickjp): paper search, abstracts, download and full-text reading, LaTeX retrieval, citation graph, BibTeX. Local stdio. No statement requiring a key could be confirmed. Personal use permitted. Source https://pickmcp.com/servers/blazickjp/arxiv-mcp-server\n- Wikipedia MCP Server (Rudra-ravi): search Wikipedia articles and retrieve text, summaries, sections, links, and coordinates (Japanese edition also available; no editing). Local execution. No key required (optional token relaxes rate limits). Explicit mention of personal use is unconfirmed. Source https://www.katonic.ai/integrations/mcp-servers/wikipedia-mcp\n- MCP Open Library (8enSmith) / Alexandria: bibliographic and author search in Open Library. Alexandria cross-searches and retrieves full text from 61 public digital libraries (Gutenberg, Internet Archive, Europeana, etc.). Local stdio. Europeana integration requires an API key (a personal key is issued automatically and immediately after account creation; a project key is screened, with a guideline response time of 1-5 business days; both free. Guidance https://www.europeana.eu/en/how-to-register-for-and-manage-an-api-key ). Personal use permitted. Source https://lobehub.com/mcp/suavecito585-alexandria-mcp"
+      "notes_en": "- find-research-papers-mcp (surendranb): cross-search arXiv, OpenAlex, Crossref, PubMed, Semantic Scholar, etc., resolve papers from DOIs, etc., references and citations, and retraction checks. Local stdio. No mandatory key (an optional Semantic Scholar key relaxes rate limits. However, there is secondary information that key applications from free email domains are no longer accepted, so it may not be obtainable with a personal Gmail, etc.). PyPI states that anonymous telemetry is enabled by default. Explicit mention of personal use is unconfirmed. Source https://github.com/surendranb/find-research-papers-mcp\n- Crossref MCP Server (SMABoundless and others): academic metadata search, DOI lookup, RIS / BibTeX output. Local stdio. No key required (polite pool with email configured). Personal use permitted. Source https://pypi.org/project/crossref-mcp/\n- Semantic Scholar MCP Server (hy20191108 and others): search papers, authors, citations, and recommendations. Local stdio. Key is optional (without one, frequent 429s under the shared rate limit are said to occur). Free key application https://www.semanticscholar.org/product/api . Screening period is not published. Whether applications from free email are accepted is unconfirmed. Source https://github.com/hy20191108/semantic-scholar-mcp\n- arXiv MCP Server (blazickjp): paper search, abstracts, download and full-text reading, LaTeX retrieval, citation graph, BibTeX. Local stdio. No statement requiring a key could be confirmed. Personal use permitted. Source https://pickmcp.com/servers/blazickjp/arxiv-mcp-server\n- Wikipedia MCP Server (Rudra-ravi): search Wikipedia articles and retrieve text, summaries, sections, links, and coordinates (Japanese edition also available; no editing). Local execution. No key required (optional token relaxes rate limits). Explicit mention of personal use is unconfirmed. Source https://www.katonic.ai/integrations/mcp-servers/wikipedia-mcp\n- MCP Open Library (8enSmith) / Alexandria: bibliographic and author search in Open Library. Alexandria cross-searches and retrieves full text from 61 public digital libraries (Gutenberg, Internet Archive, Europeana, etc.). Local stdio. Europeana integration requires an API key (a personal key is issued automatically and immediately after account creation; a project key is screened, with a guideline response time of 1-5 business days; both free. Guidance https://www.europeana.eu/en/how-to-register-for-and-manage-an-api-key ). Personal use permitted. Source https://lobehub.com/mcp/suavecito585-alexandria-mcp",
+      "hosting": "local"
     },
     {
       "id": "2-15",
@@ -1937,7 +1975,8 @@
       "transport_detail_en": "",
       "key_detail_en": "",
       "muse_outlook_en": "Remote types are registration only. Search contents pass through the operator.",
-      "notes_en": "- osm-mcp (ni-c): OpenStreetMap-based geocoding, routes, isochrones, and POI search (read-only). Local stdio. No key required (uses free public services; compliance with usage policies is required). Explicit mention of personal use is unconfirmed. Source https://github.com/ni-c/osm-mcp\n- TfL MCP Server (multiple implementations): service status for the London Underground, etc., arrival information, and route planning. Local stdio / self-hosted HTTP. Key is optional but recommended; free registration https://api-portal.tfl.gov.uk/ . Screening period unconfirmed. Personal use permitted. Source https://glama.ai/mcp/servers/Rumaisa10/tfl-mcp\n- Government open data catalogue services (Pipeworx, etc.): dataset search for data.gov.uk (over 57,000 datasets), data.europa.eu, data.gov (United States), etc. Remote HTTP (e.g. `https://gateway.pipeworx.io/datagov-uk/mcp`) and local bridge. The UK and EU catalogues require no key. Pipeworx allows 50 times per day without a key and up to 200 with a free account. Some implementations for the U.S. portal require an api.data.gov key; free, apply at https://api.data.gov/signup/ , and the official site states registration is quick and use can start immediately. Personal use permitted (with limits). Source https://npm.io/package/@pipeworx/mcp-datagov-uk"
+      "notes_en": "- osm-mcp (ni-c): OpenStreetMap-based geocoding, routes, isochrones, and POI search (read-only). Local stdio. No key required (uses free public services; compliance with usage policies is required). Explicit mention of personal use is unconfirmed. Source https://github.com/ni-c/osm-mcp\n- TfL MCP Server (multiple implementations): service status for the London Underground, etc., arrival information, and route planning. Local stdio / self-hosted HTTP. Key is optional but recommended; free registration https://api-portal.tfl.gov.uk/ . Screening period unconfirmed. Personal use permitted. Source https://glama.ai/mcp/servers/Rumaisa10/tfl-mcp\n- Government open data catalogue services (Pipeworx, etc.): dataset search for data.gov.uk (over 57,000 datasets), data.europa.eu, data.gov (United States), etc. Remote HTTP (e.g. `https://gateway.pipeworx.io/datagov-uk/mcp`) and local bridge. The UK and EU catalogues require no key. Pipeworx allows 50 times per day without a key and up to 200 with a free account. Some implementations for the U.S. portal require an api.data.gov key; free, apply at https://api.data.gov/signup/ , and the official site states registration is quick and use can start immediately. Personal use permitted (with limits). Source https://npm.io/package/@pipeworx/mcp-datagov-uk",
+      "hosting": "both"
     },
     {
       "id": "3-1",
@@ -1986,7 +2025,8 @@
       "transport_detail_en": "",
       "key_detail_en": "",
       "muse_outlook_en": "",
-      "notes_en": "- **estat-mcp / japan-gov-mcp**: See 1-7 and 1-9. The foundation for building Japanese regional panels. There is no official MCP yet.\n- **Two official MCPs from the Ministry of Land, Infrastructure, Transport and Tourism**: See 1-1 and 1-2. 250m-mesh future population projections, facility locations, and spatial data for infrastructure, disaster prevention, and urban policy.\n- **Seiji-DB MCP / JP Election Discovery MCP**: See 1-16 and 1-17. Entry points for election and politics panels, but bulk retrieval and granularity are unconfirmed and need verification.\n- **bank-of-japan-mcp-server**: See 1-18. Monetary policy time series, industry × quarter panels (Tankan)."
+      "notes_en": "- **estat-mcp / japan-gov-mcp**: See 1-7 and 1-9. The foundation for building Japanese regional panels. There is no official MCP yet.\n- **Two official MCPs from the Ministry of Land, Infrastructure, Transport and Tourism**: See 1-1 and 1-2. 250m-mesh future population projections, facility locations, and spatial data for infrastructure, disaster prevention, and urban policy.\n- **Seiji-DB MCP / JP Election Discovery MCP**: See 1-16 and 1-17. Entry points for election and politics panels, but bulk retrieval and granularity are unconfirmed and need verification.\n- **bank-of-japan-mcp-server**: See 1-18. Monetary policy time series, industry × quarter panels (Tankan).",
+      "hosting": "unknown"
     },
     {
       "id": "3-2",
@@ -2034,7 +2074,8 @@
       "transport_detail_en": "Local stdio / remote HTTP `https://worldbank.caseyjhand.com/mcp`",
       "key_detail_en": "Not required; publicly available free of charge. No explicit statement of personal-use terms has been confirmed.",
       "muse_outlook_en": "Remote registration only.",
-      "notes_en": ""
+      "notes_en": "",
+      "hosting": "both"
     },
     {
       "id": "3-3",
@@ -2083,7 +2124,8 @@
       "transport_detail_en": "Local stdio (an HTTP mode and a public remote version are also offered)",
       "key_detail_en": "Not required. MIT licence. Data use is subject to the OECD terms. Personal use is permitted.",
       "muse_outlook_en": "Local type; verification is needed.",
-      "notes_en": ""
+      "notes_en": "",
+      "hosting": "local"
     },
     {
       "id": "3-4",
@@ -2132,7 +2174,8 @@
       "transport_detail_en": "Remote HTTP `https://eurostat.caseyjhand.com/mcp` or local stdio",
       "key_detail_en": "Appears not to be required (the Eurostat API is publicly available free of charge). Personal use is permitted (exceptions need to be checked for each dataset).",
       "muse_outlook_en": "Remote registration only.",
-      "notes_en": ""
+      "notes_en": "",
+      "hosting": "both"
     },
     {
       "id": "3-5",
@@ -2180,7 +2223,8 @@
       "transport_detail_en": "Local stdio",
       "key_detail_en": "Whether a key is required is unconfirmed. Apache-2.0. No explicit statement of personal-use terms has been confirmed.",
       "muse_outlook_en": "Local type; verification is needed.",
-      "notes_en": ""
+      "notes_en": "",
+      "hosting": "local"
     },
     {
       "id": "3-6",
@@ -2226,7 +2270,8 @@
       "transport_detail_en": "Local stdio / remote HTTP `https://un-sdg-indicators.caseyjhand.com/mcp`",
       "key_detail_en": "Not required; publicly available free of charge. No explicit statement of personal-use terms has been confirmed.",
       "muse_outlook_en": "Remote registration only.",
-      "notes_en": ""
+      "notes_en": "",
+      "hosting": "both"
     },
     {
       "id": "3-7",
@@ -2274,7 +2319,8 @@
       "transport_detail_en": "Self-hosted (local stdio / remote HTTP)",
       "key_detail_en": "Requirements may differ by provider, and the overall requirement is unconfirmed. MIT licence. Personal use is permitted (subject to each provider's terms).",
       "muse_outlook_en": "Self-hosted type; installation verification is needed.",
-      "notes_en": ""
+      "notes_en": "",
+      "hosting": "both"
     },
     {
       "id": "3-8",
@@ -2322,7 +2368,8 @@
       "transport_detail_en": "Remote HTTP `https://gateway.pipeworx.io/dbnomics/mcp`",
       "key_detail_en": "Anonymous use is possible but capped. A free key is said to raise the cap. Where to apply and the review period are unconfirmed. Personal-use terms are also unconfirmed.",
       "muse_outlook_en": "Remote registration only. Search content passes through the operator.",
-      "notes_en": ""
+      "notes_en": "",
+      "hosting": "hosted"
     },
     {
       "id": "3-9",
@@ -2372,7 +2419,8 @@
       "transport_detail_en": "Local stdio / remote HTTP `https://global-statistics.caseyjhand.com/mcp`",
       "key_detail_en": "Not required; publicly available free of charge. OWID outputs are CC BY 4.0, but the terms of the original data provider may take precedence. No explicit statement of personal-use terms has been confirmed.",
       "muse_outlook_en": "Remote registration only.",
-      "notes_en": ""
+      "notes_en": "",
+      "hosting": "both"
     },
     {
       "id": "3-10",
@@ -2422,7 +2470,8 @@
       "transport_detail_en": "",
       "key_detail_en": "",
       "muse_outlook_en": "Remote registration only. Search content passes through the operator.",
-      "notes_en": "- Monitly: Search and retrieve official statistics from Eurostat, the World Bank, OECD, IMF, WHO and national statistical offices for more than 150 countries. Remote HTTP `https://monit.ly/api/mcp`. After creating a free account, generate an MCP key in Settings (Bearer authentication). No review period is stated. The free tier is capped. Source: https://github.com/ContentWriterco/Monitly-MCP\n- Statistics of the World: 217 countries, more than 330 indicators and high-frequency series from the IMF, World Bank, WHO, OECD, national statistical offices and central banks. Remote HTTP `https://statisticsoftheworld.com/api/mcp`. No account required; an optional key raises the cap. Said to be usable free of charge. Details of personal-use terms are unconfirmed. Source: https://aptlynx.net/servers/com.statisticsoftheworld/sotw"
+      "notes_en": "- Monitly: Search and retrieve official statistics from Eurostat, the World Bank, OECD, IMF, WHO and national statistical offices for more than 150 countries. Remote HTTP `https://monit.ly/api/mcp`. After creating a free account, generate an MCP key in Settings (Bearer authentication). No review period is stated. The free tier is capped. Source: https://github.com/ContentWriterco/Monitly-MCP\n- Statistics of the World: 217 countries, more than 330 indicators and high-frequency series from the IMF, World Bank, WHO, OECD, national statistical offices and central banks. Remote HTTP `https://statisticsoftheworld.com/api/mcp`. No account required; an optional key raises the cap. Said to be usable free of charge. Details of personal-use terms are unconfirmed. Source: https://aptlynx.net/servers/com.statisticsoftheworld/sotw",
+      "hosting": "hosted"
     },
     {
       "id": "3-11",
@@ -2475,7 +2524,8 @@
       "transport_detail_en": "Remote HTTP `https://mcp.us-public-data.org/mcp`",
       "key_detail_en": "Not required, no installation required, free of charge. Limits of 60 requests/minute and 2,000 requests/day. No explicit statement of whether personal use is permitted has been confirmed.",
       "muse_outlook_en": "Remote registration only.",
-      "notes_en": ""
+      "notes_en": "",
+      "hosting": "hosted"
     },
     {
       "id": "3-12",
@@ -2526,7 +2576,8 @@
       "transport_detail_en": "Local stdio (a hosted version with Streamable HTTP + OAuth is also possible)",
       "key_detail_en": "Mostly not required. For FRED, BLS, BEA, Census, api.data.gov and others, a free key raises caps or expands functionality. Where to apply: FRED https://fred.stlouisfed.org/docs/api/api_key.html , BLS https://data.bls.gov/registrationEngine/ , Census https://api.census.gov/data/key_signup.html , BEA https://apps.bea.gov/API/signup/ . The review period is unconfirmed in all cases. It has been confirmed that they are free of charge. Personal-use terms need to be checked for each provider.",
       "muse_outlook_en": "Local type plus multiple keys; verification is needed.",
-      "notes_en": ""
+      "notes_en": "",
+      "hosting": "local"
     },
     {
       "id": "3-13",
@@ -2575,7 +2626,8 @@
       "transport_detail_en": "Local stdio",
       "key_detail_en": "Required. Create an IPUMS account, register for each collection, then obtain a key at https://account.ipums.org/api_keys . The review period is unconfirmed. Some collections, such as DHS, require separate approval. Fees and whether personal use is permitted depend on the collection registration terms and are unconfirmed.",
       "muse_outlook_en": "Local type; checking the registration terms comes first.",
-      "notes_en": ""
+      "notes_en": "",
+      "hosting": "local"
     },
     {
       "id": "3-14",
@@ -2625,7 +2677,8 @@
       "transport_detail_en": "",
       "key_detail_en": "",
       "muse_outlook_en": "Remote registration only, but checking key and fee terms comes first.",
-      "notes_en": "- US Elections MCP (Pipeworx): Retrieve US election results by state, electoral district, county and precinct. Presidential and Senate results at state level for 1976–2024, using official data from the MIT Election Data and Science Lab and the FEC. Remote HTTP `https://gateway.pipeworx.io/us-elections/mcp`. Whether a key is required, the free tier and personal-use terms are unconfirmed. Source: https://aptlynx.net/servers/io.github.pipeworx-io/us-elections\n- Penny Records Elections MCP: Retrieve official US election results from 1976 onward by state, county, town and electoral district. Votes by candidate, vote share, turnout, change from the previous election, FEC election finance, and flat row-format export for analysis. Remote HTTP `https://api.pennyrecords.com/topics/civic/mcp`. A key is required (how to obtain it and the review period are unconfirmed). Some tools are pay-as-you-go at 2 cents per call; samples are free. Whether personal use is permitted is unconfirmed. Source: http://serverdex.io/server/com-pennyrecords-topic-civic"
+      "notes_en": "- US Elections MCP (Pipeworx): Retrieve US election results by state, electoral district, county and precinct. Presidential and Senate results at state level for 1976–2024, using official data from the MIT Election Data and Science Lab and the FEC. Remote HTTP `https://gateway.pipeworx.io/us-elections/mcp`. Whether a key is required, the free tier and personal-use terms are unconfirmed. Source: https://aptlynx.net/servers/io.github.pipeworx-io/us-elections\n- Penny Records Elections MCP: Retrieve official US election results from 1976 onward by state, county, town and electoral district. Votes by candidate, vote share, turnout, change from the previous election, FEC election finance, and flat row-format export for analysis. Remote HTTP `https://api.pennyrecords.com/topics/civic/mcp`. A key is required (how to obtain it and the review period are unconfirmed). Some tools are pay-as-you-go at 2 cents per call; samples are free. Whether personal use is permitted is unconfirmed. Source: http://serverdex.io/server/com-pennyrecords-topic-civic",
+      "hosting": "hosted"
     },
     {
       "id": "3-15",
@@ -2674,7 +2727,8 @@
       "transport_detail_en": "",
       "key_detail_en": "",
       "muse_outlook_en": "Local type; verification is needed.",
-      "notes_en": "- ONS + Nomis MCP Server: Integrates ONS headline economic and social time series with Nomis census and labour-market statistics. The Nomis side is finely grained at small-area and local-authority level, useful for regional policy evaluation. Local stdio / self-hosted HTTP. ONS requires no key; Nomis has an optional key that raises the cap (how to obtain it and the review period are unconfirmed). Free of charge, subject to the Open Government Licence v3.0 and other terms. Source: https://glama.ai/mcp/servers/brynmrgn/ons-mcp\n- UK ONS MCP Server (dwain-barnes): Dataset search and observation retrieval from the ONS CMD API. Local stdio, no key required, free of charge. Source: https://glama.ai/mcp/servers/dwain-barnes/uk-ons-mcp-server"
+      "notes_en": "- ONS + Nomis MCP Server: Integrates ONS headline economic and social time series with Nomis census and labour-market statistics. The Nomis side is finely grained at small-area and local-authority level, useful for regional policy evaluation. Local stdio / self-hosted HTTP. ONS requires no key; Nomis has an optional key that raises the cap (how to obtain it and the review period are unconfirmed). Free of charge, subject to the Open Government Licence v3.0 and other terms. Source: https://glama.ai/mcp/servers/brynmrgn/ons-mcp\n- UK ONS MCP Server (dwain-barnes): Dataset search and observation retrieval from the ONS CMD API. Local stdio, no key required, free of charge. Source: https://glama.ai/mcp/servers/dwain-barnes/uk-ons-mcp-server",
+      "hosting": "local"
     },
     {
       "id": "4-1",
@@ -2727,7 +2781,8 @@
       "transport_detail_en": "",
       "key_detail_en": "",
       "muse_outlook_en": "",
-      "notes_en": "All are hosted officially by Anthropic and are not official MCP servers of the data institutions themselves. They do not touch personal health records, but search terms pass through Anthropic's MCP servers. Claude plan terms are unconfirmed. The Muse outlook is that whether Muse can connect directly to the endpoints needs verification (because they are offered as connectors for Claude).\n- PubMed: Biomedical literature search, abstracts, related papers, citation checking, ID conversion, and checking full text and copyright status. `https://pubmed.mcp.claude.com/mcp`. No key required. Source: https://github.com/anthropics/healthcare\n- Clinical Trials: Search ClinicalTrials.gov trials by disease, intervention, eligibility criteria and so on. `https://hcls.mcp.claude.com/clinical_trials/mcp`. No key required. If you enter your own disease, age and treatment history as eligibility criteria, that content is sent. It does not provide a final judgement on whether you can participate.\n- ChEMBL: Search compounds, drugs, targets, bioactivity, mechanisms of action and ADMET. `https://hcls.mcp.claude.com/chembl/mcp`. No key required.\n- bioRxiv / medRxiv: Preprint search. `https://hcls.mcp.claude.com/biorxiv/mcp`. No key required. medRxiv includes manuscripts before peer review.\n- CMS Coverage: Search US Medicare coverage determination documents. `https://hcls.mcp.claude.com/cms_coverage/mcp`. Said to require no key. Not directly usable for insured medical care in Japan.\n- ICD-10 Codes: Search the US versions of ICD-10-CM / PCS codes. `https://hcls.mcp.claude.com/icd10_codes/mcp`. Said to require no key. This is not Japan's standard disease-name master itself.\n- NPI Registry: Search identifiers for US healthcare providers and institutions. `https://hcls.mcp.claude.com/npi_registry/mcp`. Said to require no key. Practical usefulness is limited for residents of Japan."
+      "notes_en": "All are hosted officially by Anthropic and are not official MCP servers of the data institutions themselves. They do not touch personal health records, but search terms pass through Anthropic's MCP servers. Claude plan terms are unconfirmed. The Muse outlook is that whether Muse can connect directly to the endpoints needs verification (because they are offered as connectors for Claude).\n- PubMed: Biomedical literature search, abstracts, related papers, citation checking, ID conversion, and checking full text and copyright status. `https://pubmed.mcp.claude.com/mcp`. No key required. Source: https://github.com/anthropics/healthcare\n- Clinical Trials: Search ClinicalTrials.gov trials by disease, intervention, eligibility criteria and so on. `https://hcls.mcp.claude.com/clinical_trials/mcp`. No key required. If you enter your own disease, age and treatment history as eligibility criteria, that content is sent. It does not provide a final judgement on whether you can participate.\n- ChEMBL: Search compounds, drugs, targets, bioactivity, mechanisms of action and ADMET. `https://hcls.mcp.claude.com/chembl/mcp`. No key required.\n- bioRxiv / medRxiv: Preprint search. `https://hcls.mcp.claude.com/biorxiv/mcp`. No key required. medRxiv includes manuscripts before peer review.\n- CMS Coverage: Search US Medicare coverage determination documents. `https://hcls.mcp.claude.com/cms_coverage/mcp`. Said to require no key. Not directly usable for insured medical care in Japan.\n- ICD-10 Codes: Search the US versions of ICD-10-CM / PCS codes. `https://hcls.mcp.claude.com/icd10_codes/mcp`. Said to require no key. This is not Japan's standard disease-name master itself.\n- NPI Registry: Search identifiers for US healthcare providers and institutions. `https://hcls.mcp.claude.com/npi_registry/mcp`. Said to require no key. Practical usefulness is limited for residents of Japan.",
+      "hosting": "unknown"
     },
     {
       "id": "4-2",
@@ -2779,7 +2834,8 @@
       "transport_detail_en": "",
       "key_detail_en": "",
       "muse_outlook_en": "All are expected to be connectable by registration only.",
-      "notes_en": "- Open Targets Platform MCP [official]: Search associations between genes/targets and diseases, genetic evidence such as GWAS, drug mechanisms of action and druggability. Remote HTTP `https://mcp.platform.opentargets.org/mcp`. No key required, free of charge. Personal use is permitted. Provided experimentally. It does not touch personal health records (if you enter your own genetic variants, they are sent). Source: https://agentman.ai/agentskills/connections/mcp-server/open-targets\n- EMBL-EBI Ontology Lookup Service (OLS) MCP [official]: Search biomedical ontology terms for diseases, phenotypes, genes, compounds and so on (MONDO, HPO, EFO, ChEBI, etc.). Remote HTTP `https://www.ebi.ac.uk/ols4/api/mcp`. Said to require no key. Personal use is permitted, free of charge. Source: https://www.ebi.ac.uk/ols4/mcp\n- GWAS Catalog MCP [said to be official]: Search GWAS studies, traits and diseases, genes, and associations between variants and traits. Remote HTTP `https://ebi.ac.uk/gwas/mcp`. Said to require no key. Personal use is permitted, free of charge. Source: https://hackmd.io/@yiqOdYo5S1-fn95Qc6TMUA/SJ0EdmctGg"
+      "notes_en": "- Open Targets Platform MCP [official]: Search associations between genes/targets and diseases, genetic evidence such as GWAS, drug mechanisms of action and druggability. Remote HTTP `https://mcp.platform.opentargets.org/mcp`. No key required, free of charge. Personal use is permitted. Provided experimentally. It does not touch personal health records (if you enter your own genetic variants, they are sent). Source: https://agentman.ai/agentskills/connections/mcp-server/open-targets\n- EMBL-EBI Ontology Lookup Service (OLS) MCP [official]: Search biomedical ontology terms for diseases, phenotypes, genes, compounds and so on (MONDO, HPO, EFO, ChEBI, etc.). Remote HTTP `https://www.ebi.ac.uk/ols4/api/mcp`. Said to require no key. Personal use is permitted, free of charge. Source: https://www.ebi.ac.uk/ols4/mcp\n- GWAS Catalog MCP [said to be official]: Search GWAS studies, traits and diseases, genes, and associations between variants and traits. Remote HTTP `https://ebi.ac.uk/gwas/mcp`. Said to require no key. Personal use is permitted, free of charge. Source: https://hackmd.io/@yiqOdYo5S1-fn95Qc6TMUA/SJ0EdmctGg",
+      "hosting": "hosted"
     },
     {
       "id": "4-3",
@@ -2832,7 +2888,8 @@
       "transport_detail_en": "",
       "key_detail_en": "",
       "muse_outlook_en": "Remote types require registration only. Local types need installation verification. If you do not want to entrust search terms to an operator's gateway, running the cyanheads versions of PubMed / ClinicalTrials / openFDA / CDC over local stdio is preferable.",
-      "notes_en": "- @cyanheads/pubmed-mcp-server: Search PubMed, PMC and Europe PMC, full text, citation metrics, MeSH search and ID conversion. Local stdio / public hosted version `https://pubmed.caseyjhand.com/mcp`. No key required (an optional NCBI key raises the rate cap; generated from NCBI account settings, free of charge; no official statement of a review period could be confirmed). Personal use is permitted. With the public hosted version, search terms pass through the operator; with the local version, they are sent directly to NCBI and others. Source: https://github.com/cyanheads/pubmed-mcp-server\n- clinicaltrialsgov-mcp-server (cyanheads): ClinicalTrials.gov trial search, details and results, and candidate search for recruiting trials close to a patient profile. Local stdio / public hosted version `https://clinicaltrials.caseyjhand.com/mcp`. No key required. Personal use is permitted. If you enter age, disease, biomarkers, place of residence and so on, they are sent to the host operator and the upstream API. It presents candidates and does not fully judge eligibility criteria. Source: https://ai4science.co/skills/clinicaltrials-gov-mcp-server\n- @cyanheads/openfda-mcp-server: Search drug adverse events, recalls, package inserts, approvals, shortages, medical device clearances and more via openFDA. Local stdio / public hosted version `https://openfda.caseyjhand.com/mcp`. No key required (an optional free openFDA key raises the cap from 1,000/day to 120,000/day. Apply at https://open.fda.gov/apis/authentication ; review period unconfirmed). Personal use is permitted. Adverse-event report counts do not directly indicate incidence or causality. Source: https://lightnow.ai/servers/io.github.cyanheads/openfda-mcp-server\n- @cyanheads/cdc-health-mcp-server: Search about 1,487 CDC Open Data datasets and run SoQL queries: disease surveillance, mortality, vaccination, behavioural risks and more. Local stdio / public hosted version `https://cdc.caseyjhand.com/mcp`. No key required (an optional Socrata app token raises the cap; conditions for obtaining one and the review period are unconfirmed). Personal use is permitted. Population aggregate data only. Source: https://mcp.directory/servers/cdc-health-mcp-server\n- BioMCP (genomoncology): Cross-search genes, variants, drugs, diseases, papers and clinical trials (PubMed, ClinicalTrials.gov, ClinVar, gnomAD, openFDA, OncoKB, etc.). Public hosted version `https://biomcp.org/mcp`, local CLI / stdio. Basic functions are said to require no key (some upstream services have optional or required keys; conditions need to be checked individually). Personal use is permitted. The project itself states explicitly that it does not make treatment decisions. Source: https://github.com/genomoncology/biomcp\n- Medical MCP (JamesANZ): Drug information from FDA, DailyMed, EMA, Health Canada, TGA and others, FAERS adverse events, recalls and shortages, RxNorm, WHO health statistics, PubMed, clinical guidelines and ClinicalTrials.gov search. In principle local stdio. Said to require no key. Personal use is permitted. The coverage and update method of the guideline search are unconfirmed, and corroboration against primary guidelines is needed. Source: https://ai4science.co/skills/medical-mcp\n- Pharma Regulatory MCP (Roots by Benda): Cross-search DrugBank public data, the WHO Essential Medicines List, FDA FAERS, drug interactions, Australia's TGA and ChEMBL bioactivity. Remote HTTP `https://pharma-mcp-server.rootsbybenda.workers.dev/mcp`. No key required, free of charge (60/minute per IP). Personal use is permitted. If you enter a combination of medicines you take, it is sent to the operator's Cloudflare Worker. Do not make medication decisions based solely on interaction results. Source: https://glama.ai/mcp/servers/rootsbymenda/pharma-mcp-server\n- gho-mcp (Decilion) / who-gho (Pipeworx): Search WHO Global Health Observatory indicators, country and annual data, and cross-country comparisons. gho-mcp is local stdio; who-gho is remote HTTP `https://gateway.pipeworx.io/who-gho/mcp`. No WHO key required, free of charge. Personal use is permitted. Population and country statistics only. Source: https://glama.ai/mcp/servers/Decilion/gho-mcp\n- Public Health Surveillance MCP Server: Search CDC Socrata datasets and WHO GHO indicators. Remote HTTP `https://public-health-mcp.apify.actor/mcp`. Stated as 0.01 dollars per tool call via Apify. Account conditions and review are unconfirmed. Details of personal-use terms are also unconfirmed. Source: https://hub.wardnai.dev/servers/io.github.martc03/public-health\n- ToolUniverse (Harvard MIMS / Zitnik Lab): A collection of more than 2,700 scientific tools: PubMed, FDA, genes and diseases, OMIM, DisGeNET, OncoKB, UMLS and more. Local stdio. Most require no key, but for some tools each service's key is optional or required (whether free and the review period differ by service, so much is unconfirmed). Personal use is permitted, but the scale is large and may be excessive for ordinary use. Source: https://zitniklab.hms.harvard.edu/ToolUniverse/guide/api_keys.html\n- DrugBank MCP Server (openpharma-org, unofficial) [caution]: Search drugs, indications, targets and interactions in DrugBank data converted to a local SQLite database. Local stdio. It presupposes obtaining the underlying full DrugBank XML data, and the DrugBank API and clinical data in principle require a commercial or academic licence. Prices are not published and the review period is also unconfirmed. It cannot be confirmed that an ordinary individual can use it unconditionally. Do not use it while the licence for the source data is unclear. Source: https://bestmcp.it/bioinformatics/drugbank-mcp-server/"
+      "notes_en": "- @cyanheads/pubmed-mcp-server: Search PubMed, PMC and Europe PMC, full text, citation metrics, MeSH search and ID conversion. Local stdio / public hosted version `https://pubmed.caseyjhand.com/mcp`. No key required (an optional NCBI key raises the rate cap; generated from NCBI account settings, free of charge; no official statement of a review period could be confirmed). Personal use is permitted. With the public hosted version, search terms pass through the operator; with the local version, they are sent directly to NCBI and others. Source: https://github.com/cyanheads/pubmed-mcp-server\n- clinicaltrialsgov-mcp-server (cyanheads): ClinicalTrials.gov trial search, details and results, and candidate search for recruiting trials close to a patient profile. Local stdio / public hosted version `https://clinicaltrials.caseyjhand.com/mcp`. No key required. Personal use is permitted. If you enter age, disease, biomarkers, place of residence and so on, they are sent to the host operator and the upstream API. It presents candidates and does not fully judge eligibility criteria. Source: https://ai4science.co/skills/clinicaltrials-gov-mcp-server\n- @cyanheads/openfda-mcp-server: Search drug adverse events, recalls, package inserts, approvals, shortages, medical device clearances and more via openFDA. Local stdio / public hosted version `https://openfda.caseyjhand.com/mcp`. No key required (an optional free openFDA key raises the cap from 1,000/day to 120,000/day. Apply at https://open.fda.gov/apis/authentication ; review period unconfirmed). Personal use is permitted. Adverse-event report counts do not directly indicate incidence or causality. Source: https://lightnow.ai/servers/io.github.cyanheads/openfda-mcp-server\n- @cyanheads/cdc-health-mcp-server: Search about 1,487 CDC Open Data datasets and run SoQL queries: disease surveillance, mortality, vaccination, behavioural risks and more. Local stdio / public hosted version `https://cdc.caseyjhand.com/mcp`. No key required (an optional Socrata app token raises the cap; conditions for obtaining one and the review period are unconfirmed). Personal use is permitted. Population aggregate data only. Source: https://mcp.directory/servers/cdc-health-mcp-server\n- BioMCP (genomoncology): Cross-search genes, variants, drugs, diseases, papers and clinical trials (PubMed, ClinicalTrials.gov, ClinVar, gnomAD, openFDA, OncoKB, etc.). Public hosted version `https://biomcp.org/mcp`, local CLI / stdio. Basic functions are said to require no key (some upstream services have optional or required keys; conditions need to be checked individually). Personal use is permitted. The project itself states explicitly that it does not make treatment decisions. Source: https://github.com/genomoncology/biomcp\n- Medical MCP (JamesANZ): Drug information from FDA, DailyMed, EMA, Health Canada, TGA and others, FAERS adverse events, recalls and shortages, RxNorm, WHO health statistics, PubMed, clinical guidelines and ClinicalTrials.gov search. In principle local stdio. Said to require no key. Personal use is permitted. The coverage and update method of the guideline search are unconfirmed, and corroboration against primary guidelines is needed. Source: https://ai4science.co/skills/medical-mcp\n- Pharma Regulatory MCP (Roots by Benda): Cross-search DrugBank public data, the WHO Essential Medicines List, FDA FAERS, drug interactions, Australia's TGA and ChEMBL bioactivity. Remote HTTP `https://pharma-mcp-server.rootsbybenda.workers.dev/mcp`. No key required, free of charge (60/minute per IP). Personal use is permitted. If you enter a combination of medicines you take, it is sent to the operator's Cloudflare Worker. Do not make medication decisions based solely on interaction results. Source: https://glama.ai/mcp/servers/rootsbymenda/pharma-mcp-server\n- gho-mcp (Decilion) / who-gho (Pipeworx): Search WHO Global Health Observatory indicators, country and annual data, and cross-country comparisons. gho-mcp is local stdio; who-gho is remote HTTP `https://gateway.pipeworx.io/who-gho/mcp`. No WHO key required, free of charge. Personal use is permitted. Population and country statistics only. Source: https://glama.ai/mcp/servers/Decilion/gho-mcp\n- Public Health Surveillance MCP Server: Search CDC Socrata datasets and WHO GHO indicators. Remote HTTP `https://public-health-mcp.apify.actor/mcp`. Stated as 0.01 dollars per tool call via Apify. Account conditions and review are unconfirmed. Details of personal-use terms are also unconfirmed. Source: https://hub.wardnai.dev/servers/io.github.martc03/public-health\n- ToolUniverse (Harvard MIMS / Zitnik Lab): A collection of more than 2,700 scientific tools: PubMed, FDA, genes and diseases, OMIM, DisGeNET, OncoKB, UMLS and more. Local stdio. Most require no key, but for some tools each service's key is optional or required (whether free and the review period differ by service, so much is unconfirmed). Personal use is permitted, but the scale is large and may be excessive for ordinary use. Source: https://zitniklab.hms.harvard.edu/ToolUniverse/guide/api_keys.html\n- DrugBank MCP Server (openpharma-org, unofficial) [caution]: Search drugs, indications, targets and interactions in DrugBank data converted to a local SQLite database. Local stdio. It presupposes obtaining the underlying full DrugBank XML data, and the DrugBank API and clinical data in principle require a commercial or academic licence. Prices are not published and the review period is also unconfirmed. It cannot be confirmed that an ordinary individual can use it unconditionally. Do not use it while the licence for the source data is unclear. Source: https://bestmcp.it/bioinformatics/drugbank-mcp-server/",
+      "hosting": "both"
     },
     {
       "id": "4-4",
@@ -2883,7 +2940,8 @@
       "transport_detail_en": "",
       "key_detail_en": "",
       "muse_outlook_en": "The PMDA servers require remote registration only. For the others, checking operation and terms comes first.",
-      "notes_en": "- jp-pmda-approvals (Pipeworx) [community-built]: Search PMDA new-drug and partial-change approvals from fiscal 2018 onward, an index of English review reports, precaution-revision notices, medical device approvals, and recall notices from fiscal 2024 onward. Remote HTTP `https://gateway.pipeworx.io/jp-pmda-approvals/mcp`. No key required (anonymous 50/day; 200/day with a free Pipeworx key. The key review period is unconfirmed). Personal use is permitted. It is not a search of package-insert body text itself. Search terms such as drug names and disease names pass through Pipeworx. Source: https://www.pipeworx.io/packs/jp-pmda-approvals/\n- japan-gov-mcp / estat-mcp: See 1-9 and 1-7. NDB open-data aggregates, specific health checkup aggregates, and e-Stat medical and health statistical tables. Public aggregate data, not individual claims.\n- Japan Medical Facilities / jp-medical-mcp (Flanoya) [community-built]: Based on public data from the Medical Information Network, search about 206,000 hospitals, clinics, dental clinics and pharmacies nationwide by department, place, day of week, opening hours and so on. Remote HTTP. No key required; a free tier of 50/day/IP is stated. Personal use is permitted. If you enter your current location or desired department, it is sent to the operator's server. A third-party check on 2026-12-26 reported that the host did not respond, so its operating status is unconfirmed. Source: https://serverdex.io/server/io-github-flanoya-jp-medical-mcp\n- Find a Doc, Japan MCP Server [project-built]: Search healthcare professionals and medical institutions in Japan by languages supported, specialty, degree, insurance and so on. Local execution / HTTP (details of public remote connection are unconfirmed). Whether a key is required is unconfirmed. Personal use appears to be permitted, but the terms of use are unconfirmed. Source: https://glama.ai/mcp/servers/ourjapanlife/findadoc-mcp"
+      "notes_en": "- jp-pmda-approvals (Pipeworx) [community-built]: Search PMDA new-drug and partial-change approvals from fiscal 2018 onward, an index of English review reports, precaution-revision notices, medical device approvals, and recall notices from fiscal 2024 onward. Remote HTTP `https://gateway.pipeworx.io/jp-pmda-approvals/mcp`. No key required (anonymous 50/day; 200/day with a free Pipeworx key. The key review period is unconfirmed). Personal use is permitted. It is not a search of package-insert body text itself. Search terms such as drug names and disease names pass through Pipeworx. Source: https://www.pipeworx.io/packs/jp-pmda-approvals/\n- japan-gov-mcp / estat-mcp: See 1-9 and 1-7. NDB open-data aggregates, specific health checkup aggregates, and e-Stat medical and health statistical tables. Public aggregate data, not individual claims.\n- Japan Medical Facilities / jp-medical-mcp (Flanoya) [community-built]: Based on public data from the Medical Information Network, search about 206,000 hospitals, clinics, dental clinics and pharmacies nationwide by department, place, day of week, opening hours and so on. Remote HTTP. No key required; a free tier of 50/day/IP is stated. Personal use is permitted. If you enter your current location or desired department, it is sent to the operator's server. A third-party check on 2026-12-26 reported that the host did not respond, so its operating status is unconfirmed. Source: https://serverdex.io/server/io-github-flanoya-jp-medical-mcp\n- Find a Doc, Japan MCP Server [project-built]: Search healthcare professionals and medical institutions in Japan by languages supported, specialty, degree, insurance and so on. Local execution / HTTP (details of public remote connection are unconfirmed). Whether a key is required is unconfirmed. Personal use appears to be permitted, but the terms of use are unconfirmed. Source: https://glama.ai/mcp/servers/ourjapanlife/findadoc-mcp",
+      "hosting": "both"
     },
     {
       "id": "4-5",
@@ -2935,7 +2993,8 @@
       "transport_detail_en": "",
       "key_detail_en": "",
       "muse_outlook_en": "Local stdio types could take the form of execution inside the VM, but the route by which health data passes to the LLM is itself the essence, and before connecting it is essential to check storage location, destination and scope of consent. For remote MCP servers to which personal records are entrusted, do not connect to any for which the country of storage, retention period, deletion, secondary use and withdrawal of consent cannot be confirmed.",
-      "notes_en": "All of the following touch personal health records. Even with local execution, tool results pass to the connected LLM, so if a cloud LLM is used, summaries and values are sent externally. External transmission can be avoided only when combined with a local LLM.\n- Quantified Self MCP [community-built]: Imports exported data from Apple Health, Health Auto Export, Garmin, Fitbit, Oura, Health Connect, Google Fit, WHOOP, CSV and others into a local SQLite database, and analyses metric history, missing data and coverage. Centred on local stdio. With the export-file method, no key is required and it is free of charge. Personal use is permitted. It is designed so that storage and computation are done in local SQLite, and there are per-item concealment settings. The storage location is the easiest to control. Source: https://glama.ai/mcp/servers/Thecimal/quantified-self-mcp\n- google-health-mcp-unofficial (Delx Wellness) [community-built, unofficial]: Retrieves activity, sleep, heart rate, HRV and more from Fitbit, Pixel Watch and others via the Google Health API v4. Local stdio. You create an OAuth client in your own Google Cloud project and authorise it yourself. Free of charge. In Testing status, the refresh token may expire after 7 days. The data route is Fitbit/Pixel Watch → Google Health cloud → local MCP → connected LLM. It states explicitly that it is not a medical device and not medical advice. Source: https://wellness.delx.ai/\n- Delx Wellness connector collection [community-built, unofficial]: Individual MCP servers for WHOOP, Oura, Garmin, Strava, Withings, Apple Health, Samsung Health, Polar, Eight Sleep, CGM and others. In principle local stdio. WHOOP, Oura and others require your own developer-app credentials and OAuth. Apple Health and Samsung Health use the local export-file method. Each company's review period and free-of-charge conditions are unconfirmed. Source: https://wellness.delx.ai/\n- Open Health Sync MCP (Soma Intelligence): Aggregates Apple Health, Health Connect, Garmin, Oura, WHOOP, Fitbit, Withings, Dexcom, OMRON and others and provides sleep, exercise, nutrition and daily summaries read-only. Also supports FHIR R4, Open mHealth, CSV and Parquet output. Self-hosted Docker + Postgres, stdio or Streamable HTTP. OAuth and the like for each wearable provider are required (Garmin is said to require your own business app). There is also a free hosted beta version, but its conditions are unconfirmed. With self-hosting, the aggregated data is placed on your own machine, but it is retrieved from each company's cloud and the results pass to the LLM. With the hosted version, data passes through the operator, so checking storage and deletion conditions is essential. Source: https://hostedmcp.org/servers/soma-intelligence/open-health-sync\n- health-record-mcp (jmandel) [community-built]: Connects to your own EHR via SMART on FHIR and retrieves disease names, medicines, tests, clinical notes and more for full-text search, SQL search and JavaScript analysis. Local stdio. Authorisation via the target medical institution's patient portal / SMART on FHIR is required, and whether it can be used at medical institutions in Japan is unconfirmed. It touches personal records strongly. Because it is designed so code can be executed against the records, it should not be combined with an untrusted MCP client or prompt injection. Source: https://mcpserverlist.net/servers/jmandel-health-record-mcp\n- Anpheros FHIR MCP [company-built]: Organises your own health records in FHIR R4 format, and AI reads them within the scope of OAuth consent (and adds to them if permitted). Remote HTTP `https://platform.anpheros.com/mcp`. OAuth 2.1 consent, stated as free of charge, review period unconfirmed. It states explicitly that records are stored in Google Cloud Netherlands within the EU. Consent is said to be revocable. How records from medical institutions in Japan would be imported is unconfirmed. Source: https://anpheros.com/integrations\n- Syntropy Health [community / private, beta]: Aggregates patient portals, test results, Apple Health, Oura, WHOOP, Garmin and others on a computer at home, where they can be queried read-only. Self-hosted (details of the MCP connection method are unconfirmed). Epic MyChart and others use SMART on FHIR authorisation. Whether it can be used in Japan is unconfirmed. It states explicitly that records go directly to your own computer and the operator does not receive them, by design, and the database is stored encrypted. However, if you ask a cloud LLM a question, the search results are sent externally. Source: https://github.com/EnriqueNeyra/syntropy-health"
+      "notes_en": "All of the following touch personal health records. Even with local execution, tool results pass to the connected LLM, so if a cloud LLM is used, summaries and values are sent externally. External transmission can be avoided only when combined with a local LLM.\n- Quantified Self MCP [community-built]: Imports exported data from Apple Health, Health Auto Export, Garmin, Fitbit, Oura, Health Connect, Google Fit, WHOOP, CSV and others into a local SQLite database, and analyses metric history, missing data and coverage. Centred on local stdio. With the export-file method, no key is required and it is free of charge. Personal use is permitted. It is designed so that storage and computation are done in local SQLite, and there are per-item concealment settings. The storage location is the easiest to control. Source: https://glama.ai/mcp/servers/Thecimal/quantified-self-mcp\n- google-health-mcp-unofficial (Delx Wellness) [community-built, unofficial]: Retrieves activity, sleep, heart rate, HRV and more from Fitbit, Pixel Watch and others via the Google Health API v4. Local stdio. You create an OAuth client in your own Google Cloud project and authorise it yourself. Free of charge. In Testing status, the refresh token may expire after 7 days. The data route is Fitbit/Pixel Watch → Google Health cloud → local MCP → connected LLM. It states explicitly that it is not a medical device and not medical advice. Source: https://wellness.delx.ai/\n- Delx Wellness connector collection [community-built, unofficial]: Individual MCP servers for WHOOP, Oura, Garmin, Strava, Withings, Apple Health, Samsung Health, Polar, Eight Sleep, CGM and others. In principle local stdio. WHOOP, Oura and others require your own developer-app credentials and OAuth. Apple Health and Samsung Health use the local export-file method. Each company's review period and free-of-charge conditions are unconfirmed. Source: https://wellness.delx.ai/\n- Open Health Sync MCP (Soma Intelligence): Aggregates Apple Health, Health Connect, Garmin, Oura, WHOOP, Fitbit, Withings, Dexcom, OMRON and others and provides sleep, exercise, nutrition and daily summaries read-only. Also supports FHIR R4, Open mHealth, CSV and Parquet output. Self-hosted Docker + Postgres, stdio or Streamable HTTP. OAuth and the like for each wearable provider are required (Garmin is said to require your own business app). There is also a free hosted beta version, but its conditions are unconfirmed. With self-hosting, the aggregated data is placed on your own machine, but it is retrieved from each company's cloud and the results pass to the LLM. With the hosted version, data passes through the operator, so checking storage and deletion conditions is essential. Source: https://hostedmcp.org/servers/soma-intelligence/open-health-sync\n- health-record-mcp (jmandel) [community-built]: Connects to your own EHR via SMART on FHIR and retrieves disease names, medicines, tests, clinical notes and more for full-text search, SQL search and JavaScript analysis. Local stdio. Authorisation via the target medical institution's patient portal / SMART on FHIR is required, and whether it can be used at medical institutions in Japan is unconfirmed. It touches personal records strongly. Because it is designed so code can be executed against the records, it should not be combined with an untrusted MCP client or prompt injection. Source: https://mcpserverlist.net/servers/jmandel-health-record-mcp\n- Anpheros FHIR MCP [company-built]: Organises your own health records in FHIR R4 format, and AI reads them within the scope of OAuth consent (and adds to them if permitted). Remote HTTP `https://platform.anpheros.com/mcp`. OAuth 2.1 consent, stated as free of charge, review period unconfirmed. It states explicitly that records are stored in Google Cloud Netherlands within the EU. Consent is said to be revocable. How records from medical institutions in Japan would be imported is unconfirmed. Source: https://anpheros.com/integrations\n- Syntropy Health [community / private, beta]: Aggregates patient portals, test results, Apple Health, Oura, WHOOP, Garmin and others on a computer at home, where they can be queried read-only. Self-hosted (details of the MCP connection method are unconfirmed). Epic MyChart and others use SMART on FHIR authorisation. Whether it can be used in Japan is unconfirmed. It states explicitly that records go directly to your own computer and the operator does not receive them, by design, and the database is stored encrypted. However, if you ask a cloud LLM a question, the search results are sent externally. Source: https://github.com/EnriqueNeyra/syntropy-health",
+      "hosting": "both"
     },
     {
       "id": "4-6",
@@ -2983,7 +3042,8 @@
       "transport_detail_en": "",
       "key_detail_en": "",
       "muse_outlook_en": "",
-      "notes_en": "- Infermedica MCP by usefulapi [third-party wrapper]: Reference for symptoms, diseases and risk factors, symptom extraction from free text, presentation of candidate diseases and probabilities, triage, and recommendation of a department to visit. Remote HTTP `https://infermedica.usefulapi.io/mcp`. On first connection you log in via OAuth and enter Infermedica credentials, and the credentials are said to be stored per user. Free tier of 50 calls/month. Whether an Infermedica account can be used personally, the review period and fee details are unconfirmed. Age, sex, symptoms, medical history and so on are sent via usefulapi to Infermedica, and entrusting credentials to a third-party wrapper is also important. This is diagnosis and treatment advice; do not use it as a substitute for a physician's diagnosis or judgement of urgency. Source: https://sourceweft.com/mcp/io.usefulapi%2Finfermedica"
+      "notes_en": "- Infermedica MCP by usefulapi [third-party wrapper]: Reference for symptoms, diseases and risk factors, symptom extraction from free text, presentation of candidate diseases and probabilities, triage, and recommendation of a department to visit. Remote HTTP `https://infermedica.usefulapi.io/mcp`. On first connection you log in via OAuth and enter Infermedica credentials, and the credentials are said to be stored per user. Free tier of 50 calls/month. Whether an Infermedica account can be used personally, the review period and fee details are unconfirmed. Age, sex, symptoms, medical history and so on are sent via usefulapi to Infermedica, and entrusting credentials to a third-party wrapper is also important. This is diagnosis and treatment advice; do not use it as a substitute for a physician's diagnosis or judgement of urgency. Source: https://sourceweft.com/mcp/io.usefulapi%2Finfermedica",
+      "hosting": "hosted"
     }
   ]
 }

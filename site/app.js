@@ -50,14 +50,21 @@ const STR = {
     starterEn: (url) => `Please connect to this public data source (${url}). Once connected, suggest 3–5 things I can do with it, in plain words anyone can understand, as numbered choices I can pick from.`,
     appJa: (url) => `さっきつないだ公開データ（${url}）を使って、私がよく見る項目だけを分かりやすく表示するシンプルな画面（アプリ）を作ってください。専門用語は使わず、スマホでも見やすい構成にしてください。`,
     appEn: (url) => `Using the public data source we just connected (${url}), please build a simple screen (app) that shows only the items I check often, in plain words and easy to read on a phone.`,
-    empty: "該当する項目がありません。",
+    empty: "該当する項目がありません。次の一手を選んでください。",
+    emptyAdvanced: (n) => `事前準備が必要なものも表示（${n}件）`,
+    emptyClearCategory: (n) => `分野の絞り込みを外す（${n}件）`,
+    emptyClearEntry: (n) => `始めやすさの絞り込みを外す（${n}件）`,
+    emptyWord: (w, n) => `「${w}」だけで検索（${n}件）`,
+    emptyCategories: "近い分野から探す:",
+    emptyClearAll: "検索と絞り込みをすべて外す",
+    hosting: { hosted: "公開ホスト（検索語は運営者を通る）", local: "自分のパソコンで実行", both: "公開ホスト／自分のパソコン両方", unknown: "実行場所未確認" },
     footer: `データ出典: 人手注釈は各項目の出典URL参照（注釈本文は CC BY 4.0）。公式レジストリのメタデータは <a href="https://registry.modelcontextprotocol.io">Official MCP Registry</a>（CC0 1.0）。公式レジストリは現在previewであり、内容は予告なく変わりえます。`,
     annotation: "人手注釈", registry: "レジストリ同期",
     keyPrefix: "キー: ",
     fields: { provider: "提供者", summary: "できること", transport: "つなぎ方", key: "鍵（キー）", muse: "確認状況", source: "出典" },
     details: "詳細メモ",
     bodyNote: "",
-    count: (n, hidden) => `${n}件` + (n > 500 ? "（先頭500件を表示）" : "") + (hidden ? `／事前準備が必要なもの${hidden}件は非表示` : ""),
+    count: (n, hidden, total) => `該当 ${n}件（全体 ${total}件中）` + (n > 500 ? "／先頭500件を表示中。続きは検索や分野で絞ってください" : "") + (hidden ? `／事前準備が必要なもの${hidden}件は非表示` : ""),
     meta: (s) => `人手注釈 ${s.annCount}件` +
       (s.hasReg ? ` / 公式レジストリ同期 ${s.regCount}件（${s.syncedAt}${s.truncated ? "、上限で打ち切り" : ""}）` : " / 公式レジストリ同期データなし"),
   },
@@ -98,14 +105,21 @@ const STR = {
     starterEn: (url) => `Please connect to this public data source (${url}). Once connected, suggest 3–5 things I can do with it, in plain words anyone can understand, as numbered choices I can pick from.`,
     appJa: (url) => `さっきつないだ公開データ（${url}）を使って、私がよく見る項目だけを分かりやすく表示するシンプルな画面（アプリ）を作ってください。専門用語は使わず、スマホでも見やすい構成にしてください。`,
     appEn: (url) => `Using the public data source we just connected (${url}), please build a simple screen (app) that shows only the items I check often, in plain words and easy to read on a phone.`,
-    empty: "No matching entries.",
+    empty: "No matching entries. Try one of these next steps.",
+    emptyAdvanced: (n) => `Also show entries needing preparation (${n})`,
+    emptyClearCategory: (n) => `Remove the field filter (${n})`,
+    emptyClearEntry: (n) => `Remove the ease-of-start filter (${n})`,
+    emptyWord: (w, n) => `Search only for "${w}" (${n})`,
+    emptyCategories: "Browse a nearby field:",
+    emptyClearAll: "Clear search and all filters",
+    hosting: { hosted: "Publicly hosted (queries pass through the operator)", local: "Runs on your own computer", both: "Hosted or on your own computer", unknown: "Where it runs: unconfirmed" },
     footer: `Sources: hand-written annotations cite a source URL per entry (annotation text under CC BY 4.0). Official registry metadata is from the <a href="https://registry.modelcontextprotocol.io">Official MCP Registry</a> (CC0 1.0). The official registry is currently in preview and its contents may change without notice.`,
     annotation: "Hand-written annotation", registry: "Registry sync",
     keyPrefix: "Key: ",
     fields: { provider: "Provider", summary: "What it does", transport: "How to connect", key: "Key", muse: "Checking status", source: "Source" },
     details: "Detailed notes",
     bodyNote: "",
-    count: (n, hidden) => `${n} entries` + (n > 500 ? " (showing first 500)" : "") + (hidden ? ` / ${hidden} needing preparation are hidden` : ""),
+    count: (n, hidden, total) => `${n} matching (of ${total} total)` + (n > 500 ? " / showing the first 500; narrow by search or field to see the rest" : "") + (hidden ? ` / ${hidden} needing preparation are hidden` : ""),
     meta: (s) => `${s.annCount} hand-written annotations` +
       (s.hasReg ? ` / ${s.regCount} from the official registry sync (${s.syncedAt}${s.truncated ? ", truncated at the page limit" : ""})` : " / no official registry sync data"),
   },
@@ -285,7 +299,6 @@ function applyLang() {
   for (const o of $("category").options) if (o.value) o.textContent = label(o.value);
   setOpt("entry", "", t.entryAll);
   for (const level of ["instant", "oauth", "setup"]) setOpt("entry", level, t.entryLevels[level]);
-  $("empty").textContent = t.empty;
   $("footer-source").innerHTML = t.footer;
   $("meta").textContent = t.meta(state);
   $("lang-ja").setAttribute("aria-pressed", String(lang === "ja"));
@@ -340,19 +353,68 @@ async function load() {
   render();
 }
 
-function matches(i, ignoreEntryGate) {
-  const q = $("q").value.trim().toLowerCase();
-  /* 初期表示は「そのまま会話でOK」だけ。それ以外は上級者向けトグルで表示 */
-  if (!ignoreEntryGate && !$("advanced").checked && i.entry_level !== "instant") return false;
-  if ($("category").value && i.category !== $("category").value) return false;
-  if ($("entry").value && i.entry_level !== $("entry").value) return false;
-  if (!q) return true;
-  const hay = [i.title, i.title_en, i.plain_title, i.plain_title_en, TITLE_EN[i.id] || "", i.name, i.summary, i.summary_en,
+/* 実行場所: 注釈の hosting 字段を優先し、無ければ transport から導く。
+   公開ホストは検索語が運営者サーバを通る。ローカルは自分のパソコンで動く。 */
+function hostingOf(i) {
+  if (["hosted", "local", "both", "unknown"].includes(i.hosting)) return i.hosting;
+  return { "リモートHTTP": "hosted", "ローカル実行": "local", "リモート/ローカル両方": "both" }[i.transport] || "unknown";
+}
+
+function haystack(i) {
+  return [i.title, i.title_en, i.plain_title, i.plain_title_en, TITLE_EN[i.id] || "", i.name, i.summary, i.summary_en,
     i.provider, i.provider_en, i.kind, i.category, label(i.category), (i.tags || []).join(" "), i.notes,
     STR.ja.providerTypes[i.provider_type] || "", STR.en.providerTypes[i.provider_type] || "",
-    STR.ja.accessScopes[i.access_scope] || "", STR.en.accessScopes[i.access_scope] || ""]
+    STR.ja.accessScopes[i.access_scope] || "", STR.en.accessScopes[i.access_scope] || "",
+    STR.ja.hosting[hostingOf(i)], STR.en.hosting[hostingOf(i)]]
     .join(" ").toLowerCase();
+}
+
+function matches(i, ignoreEntryGate, opts = {}) {
+  const q = (opts.query ?? $("q").value).trim().toLowerCase();
+  /* 初期表示は「そのまま会話でOK」だけ。それ以外は上級者向けトグルで表示 */
+  if (!ignoreEntryGate && !$("advanced").checked && i.entry_level !== "instant") return false;
+  if (!opts.ignoreCategory && $("category").value && i.category !== $("category").value) return false;
+  if (!opts.ignoreEntry && $("entry").value && i.entry_level !== $("entry").value) return false;
+  if (!q) return true;
+  const hay = haystack(i);
   return q.split(/\s+/).every(w => hay.includes(w));
+}
+
+/* 検索0件時の次の一手: 条件を1つずつ緩めたときの件数を添えて提案する。
+   どれも実在する結果への入口だけを出す (押しても0件のボタンは出さない)。 */
+function emptySuggestions() {
+  const t = STR[lang];
+  const btns = [];
+  const countIf = (opts) => state.items.filter((i) => matches(i, true, opts)).length;
+  if (!$("advanced").checked) {
+    const n = countIf({});
+    if (n) btns.push(`<button type="button" data-empty-action="advanced">${esc(t.emptyAdvanced(n))}</button>`);
+  }
+  if ($("category").value) {
+    const n = countIf({ ignoreCategory: true });
+    if (n) btns.push(`<button type="button" data-empty-action="clear-category">${esc(t.emptyClearCategory(n))}</button>`);
+  }
+  if ($("entry").value) {
+    const n = countIf({ ignoreEntry: true });
+    if (n) btns.push(`<button type="button" data-empty-action="clear-entry">${esc(t.emptyClearEntry(n))}</button>`);
+  }
+  const words = $("q").value.trim().split(/\s+/).filter(Boolean);
+  if (words.length > 1) {
+    for (const w of words) {
+      const n = countIf({ query: w, ignoreCategory: true, ignoreEntry: true });
+      if (n) btns.push(`<button type="button" data-empty-action="word" data-word="${esc(w)}">${esc(t.emptyWord(w, n))}</button>`);
+    }
+  }
+  let cats = "";
+  if (!btns.length) {
+    const byCat = new Map();
+    for (const i of state.items) if (i.category && i.category !== "レジストリ同期") byCat.set(i.category, (byCat.get(i.category) || 0) + 1);
+    const chips = [...byCat.entries()].sort((a, b) => b[1] - a[1])
+      .map(([c, n]) => `<button type="button" data-empty-action="category" data-category="${esc(c)}">${esc(label(c))}（${n}）</button>`).join(" ");
+    cats = `<p>${esc(t.emptyCategories)} ${chips}</p>`;
+  }
+  btns.push(`<button type="button" data-empty-action="clear-all">${esc(t.emptyClearAll)}</button>`);
+  return `<p>${esc(t.empty)}</p><p class="empty-actions">${btns.join(" ")}</p>${cats}`;
 }
 
 
@@ -384,7 +446,8 @@ function card(i) {
   const accessScope = t.accessScopes[i.access_scope] ? i.access_scope : "write_possible";
   const safetyBadges =
     `<span class="badge provider-${providerType}">${esc(t.providerTypes[providerType])}</span>` +
-    `<span class="badge access-${accessScope}">${esc(t.accessScopes[accessScope])}</span>`;
+    `<span class="badge access-${accessScope}">${esc(t.accessScopes[accessScope])}</span>` +
+    `<span class="badge hosting-${hostingOf(i)}">${esc(t.hosting[hostingOf(i)])}</span>`;
   const statusBadge = i.muse_status === "verified"
     ? `<span class="badge verified">${esc(t.verified)}${i.verified_at ? `（${esc(t.verifiedAt(i.verified_at))}）` : ""}</span>`
     : (i.recheck_required
@@ -428,7 +491,8 @@ function render() {
     : state.items.filter((i) => i.entry_level !== "instant" && matches(i, true)).length;
   $("list").innerHTML = shown.slice(0, 500).map(card).join("");
   $("empty").hidden = shown.length > 0;
-  $("count").textContent = STR[lang].count(shown.length, hidden);
+  if (!shown.length) $("empty").innerHTML = emptySuggestions();
+  $("count").textContent = STR[lang].count(shown.length, hidden, state.items.length);
 }
 
 async function copyText(text, msgEl) {
@@ -447,6 +511,18 @@ async function copyText(text, msgEl) {
   }
 }
 
+$("empty").addEventListener("click", (ev) => {
+  const btn = ev.target.closest("button[data-empty-action]");
+  if (!btn) return;
+  const a = btn.dataset.emptyAction;
+  if (a === "advanced") $("advanced").checked = true;
+  else if (a === "clear-category") { $("category").value = ""; $("advanced").checked = true; }
+  else if (a === "clear-entry") { $("entry").value = ""; $("advanced").checked = true; }
+  else if (a === "word") { $("q").value = btn.dataset.word; $("category").value = ""; $("entry").value = ""; $("advanced").checked = true; }
+  else if (a === "category") { $("q").value = ""; $("entry").value = ""; $("category").value = btn.dataset.category; $("advanced").checked = true; }
+  else if (a === "clear-all") { $("q").value = ""; $("category").value = ""; $("entry").value = ""; $("advanced").checked = true; }
+  render();
+});
 $("list").addEventListener("click", (ev) => {
   const btn = ev.target.closest("button[data-copy]");
   if (!btn) return;
