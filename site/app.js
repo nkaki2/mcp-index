@@ -391,7 +391,7 @@ function card(i) {
         ? `<span class="badge recheck">${esc(t.unconfirmed)}・${esc(t.recheckRequired)}</span>` : "");
   const privacyNotice = (lang === "en" ? i.privacy_notice_en : i.privacy_notice) || t.privacyDefault;
   const origTitleText = field(i, "title") || i.title;
-  const origTitle = displayTitle(i) !== origTitleText
+  const origTitle = (lang !== "en" && displayTitle(i) !== origTitleText)
     ? `<p class="orig-title">${esc(origTitleText)}</p>` : "";
   const summaryText = field(i, "summary");
   const summary = summaryText ? `<p>${linkify(plainify(summaryText))}</p>` : "";
