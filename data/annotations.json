@@ -1091,7 +1091,8 @@
       "transport_detail_en": "Remote HTTP `https://mcp-beta.calil.jp/mcp` (OAuth 2.1, linked to a Calil account, no installation required)",
       "key_detail_en": "Not a key but account linking. The registration URL and whether there is any screening are unconfirmed. Free of charge (with rate limits). It is presented as being for library users, librarians, and researchers, and personal use is envisaged. Explicit wording in the terms of use is unconfirmed.",
       "muse_outlook_en": "High, if the OAuth linking format fits.",
-      "notes_en": ""
+      "notes_en": "",
+      "source_en": "https://calil.jp/ai/overview/ ／ Technical specification https://calil.jp/ai/spec/"
     },
     {
       "id": "1-23",
