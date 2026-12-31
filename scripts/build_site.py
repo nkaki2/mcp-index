@@ -59,7 +59,6 @@ HEADER = {
 This file lets an AI agent propose candidates from a short text a general user
 pastes into a chat. It contains only hand-checked annotations. The machine-synced
 official-registry entries are not included: they are unconfirmed and numerous.
-Annotation bodies are in Japanese; titles and labels here are in English.
 
 For the agent:
 - First ask the user what they want to look into (do not re-ask if already stated).
@@ -87,7 +86,7 @@ def one_line(text, limit=140):
     """説明を1行に縮める。最初の文を優先し、長ければ切り詰める。"""
     s = re.sub(r"\s+", " ", str(text or "")).strip()
     s = s.replace("`", "")
-    m = re.match(r"^.*?[。．](?=\s|$|[^0-9])", s)
+    m = re.match(r"^.*?[。．](?=\s|$|[^0-9])", s) or re.match(r"^.*?\.(?=\s|$)", s)
     if m and len(m.group(0)) >= 20:
         s = m.group(0)
     if len(s) > limit:
@@ -100,8 +99,7 @@ def llms_text(items, lang):
     for i in items:
         if lang == "en":
             name = i.get("plain_title_en") or i.get("plain_title") or i.get("title", "")
-            # 説明本文は日本語のまま (全文翻訳しない方針)。その旨は冒頭に明記。
-            summary = one_line(i.get("summary"))
+            summary = one_line(i.get("summary_en") or i.get("summary"))
             caution = i.get("privacy_notice_en") or \
                 "Do not enter personal information such as your name or address."
             labels = ("What it does", "Connection URL", "How easy to start", "Provider",
