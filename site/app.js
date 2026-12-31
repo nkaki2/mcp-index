@@ -1,9 +1,8 @@
 "use strict";
 /* Bilingual UI: Japanese (default) / English.
    Switch with the header buttons or ?lang=en / ?lang=ja (en.html redirects to ?lang=en).
-   The 60 hand-written annotations stay in Japanese; in English mode only the item
-   title and the category / key / transport labels are translated, and a notice
-   says the annotation body is in Japanese. No full translation is attempted. */
+   The 60 hand-written annotations carry *_en fields; English mode shows those,
+   falling back to the Japanese field when an English one is missing. */
 const params = new URLSearchParams(location.search);
 let lang = params.get("lang") === "en" ? "en" : "ja";
 const state = { items: [], annCount: 0, regCount: 0, syncedAt: "", truncated: false, hasReg: false };
@@ -104,8 +103,8 @@ const STR = {
     annotation: "Hand-written annotation", registry: "Registry sync",
     keyPrefix: "Key: ",
     fields: { provider: "Provider", summary: "What it does", transport: "How to connect", key: "Key", muse: "Checking status", source: "Source" },
-    details: "Detailed notes (in Japanese)",
-    bodyNote: "Annotation body is in Japanese (not translated).",
+    details: "Detailed notes",
+    bodyNote: "",
     count: (n, hidden) => `${n} entries` + (n > 500 ? " (showing first 500)" : "") + (hidden ? ` / ${hidden} needing preparation are hidden` : ""),
     meta: (s) => `${s.annCount} hand-written annotations` +
       (s.hasReg ? ` / ${s.regCount} from the official registry sync (${s.syncedAt}${s.truncated ? ", truncated at the page limit" : ""})` : " / no official registry sync data"),
@@ -178,6 +177,8 @@ const LABEL_EN = {
   "要注意": "Caution",
 };
 const label = (v) => (lang === "en" ? (LABEL_EN[v] || v) : v);
+/* Localized annotation field: *_en in English mode, Japanese otherwise. */
+const field = (i, name) => (lang === "en" ? (i[name + "_en"] || i[name]) : i[name]);
 
 /* English titles for the 60 hand-written annotations, keyed by annotation id.
    Titles that are already English product names are kept as-is. */
@@ -346,8 +347,8 @@ function matches(i, ignoreEntryGate) {
   if ($("category").value && i.category !== $("category").value) return false;
   if ($("entry").value && i.entry_level !== $("entry").value) return false;
   if (!q) return true;
-  const hay = [i.title, i.plain_title, i.plain_title_en, TITLE_EN[i.id] || "", i.name, i.summary,
-    i.provider, i.kind, i.category, label(i.category), (i.tags || []).join(" "), i.notes,
+  const hay = [i.title, i.title_en, i.plain_title, i.plain_title_en, TITLE_EN[i.id] || "", i.name, i.summary, i.summary_en,
+    i.provider, i.provider_en, i.kind, i.category, label(i.category), (i.tags || []).join(" "), i.notes,
     STR.ja.providerTypes[i.provider_type] || "", STR.en.providerTypes[i.provider_type] || "",
     STR.ja.accessScopes[i.access_scope] || "", STR.en.accessScopes[i.access_scope] || ""]
     .join(" ").toLowerCase();
@@ -389,9 +390,11 @@ function card(i) {
     : (i.recheck_required
         ? `<span class="badge recheck">${esc(t.unconfirmed)}・${esc(t.recheckRequired)}</span>` : "");
   const privacyNotice = (lang === "en" ? i.privacy_notice_en : i.privacy_notice) || t.privacyDefault;
-  const origTitle = displayTitle(i) !== i.title
-    ? `<p class="orig-title">${esc(i.title)}</p>` : "";
-  const summary = i.summary ? `<p>${linkify(plainify(i.summary))}</p>` : "";
+  const origTitleText = field(i, "title") || i.title;
+  const origTitle = displayTitle(i) !== origTitleText
+    ? `<p class="orig-title">${esc(origTitleText)}</p>` : "";
+  const summaryText = field(i, "summary");
+  const summary = summaryText ? `<p>${linkify(plainify(summaryText))}</p>` : "";
   const bodyNote = (lang === "en" && i.layer === "annotation" && t.bodyNote)
     ? `<p class="body-note">${esc(t.bodyNote)}</p>` : "";
   const actions = i.connect_url ? `
@@ -401,12 +404,13 @@ function card(i) {
       <span class="copy-msg" role="status"></span>
     </div>` : "";
   const rows = [
-    [t.fields.provider, i.provider],
-    [t.fields.transport, i.transport_detail],
-    [t.fields.key, i.key_detail], [t.fields.muse, i.muse_outlook], [t.fields.source, i.source],
+    [t.fields.provider, field(i, "provider")],
+    [t.fields.transport, field(i, "transport_detail")],
+    [t.fields.key, field(i, "key_detail")], [t.fields.muse, field(i, "muse_outlook")], [t.fields.source, i.source],
   ].filter(([, v]) => v).map(([k, v]) =>
     `<p><span class="label">${esc(k)}:</span> ${linkify(plainify(v))}</p>`).join("");
-  const detailBody = [rows, i.notes ? `<pre>${linkify(plainify(i.notes))}</pre>` : ""].join("");
+  const notesText = field(i, "notes");
+  const detailBody = [rows, notesText ? `<pre>${linkify(plainify(notesText))}</pre>` : ""].join("");
   const details = detailBody
     ? `<details><summary>${esc(t.details)}</summary>${detailBody}</details>` : "";
   return `<article class="card">
