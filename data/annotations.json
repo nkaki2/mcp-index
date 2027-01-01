@@ -154,7 +154,29 @@
       "key_detail_en": "Not required (explicitly stated as no authentication). Free. Personal use allowed.",
       "muse_outlook_en": "High (registration only).",
       "notes_en": "",
-      "hosting": "hosted"
+      "hosting": "hosted",
+      "combos": [
+        {
+          "title": "自分の街を3Dで",
+          "combination": "建物の高さ・用途 × 場所",
+          "chart": "3D地図",
+          "question": "住んでいる街の建物はどんな形をしているのか",
+          "title_en": "Your town in 3D",
+          "combination_en": "Building height and use × place",
+          "chart_en": "3D map",
+          "question_en": "What do the buildings in your town look like?"
+        },
+        {
+          "title": "高い建物はどこに集まるか",
+          "combination": "建物の高さ × エリア",
+          "chart": "地図上の色分け",
+          "question": "街の中心はどこか。高層化はどこで進んでいるのか",
+          "title_en": "Where tall buildings gather",
+          "combination_en": "Building height × area",
+          "chart_en": "Colour-coded map",
+          "question_en": "Where is the town centre? Where is high-rise growth happening?"
+        }
+      ]
     },
     {
       "id": "1-4",
@@ -760,7 +782,29 @@
       "key_detail_en": "Not required, free. Personal use allowed (when quoting, give attribution, keep a link to the original text, and state that it has been edited).",
       "muse_outlook_en": "The remote type is registration only. Search contents pass through the operator's server.",
       "notes_en": "",
-      "hosting": "both"
+      "hosting": "both",
+      "combos": [
+        {
+          "title": "言葉の流行を追う",
+          "combination": "キーワードを含む発言数 × 年（1947年から）",
+          "chart": "長期推移の折れ線",
+          "question": "その言葉はいつ国会で使われ始めたのか。ブームはいつか",
+          "title_en": "Tracking a word's fashion",
+          "combination_en": "Speeches containing a keyword × year (from 1947)",
+          "chart_en": "Long-run line chart",
+          "question_en": "When did that word first appear in the Diet? When did it boom?"
+        },
+        {
+          "title": "誰がよく発言するか",
+          "combination": "発言回数 × 議員・政党",
+          "chart": "横棒グラフのランキング",
+          "question": "国会で一番しゃべっているのは誰か",
+          "title_en": "Who speaks most",
+          "combination_en": "Number of speeches × member / party",
+          "chart_en": "Horizontal bar ranking",
+          "question_en": "Who talks most in the Diet?"
+        }
+      ]
     },
     {
       "id": "1-16",
@@ -810,7 +854,29 @@
       "key_detail_en": "Said to require no login. Publicly available free of charge. Details of personal-use conditions are unconfirmed.",
       "muse_outlook_en": "Expected to be connectable with registration only.",
       "notes_en": "",
-      "hosting": "hosted"
+      "hosting": "hosted",
+      "combos": [
+        {
+          "title": "政治資金の流れ",
+          "combination": "政治資金の収入・支出 × 政党・年",
+          "chart": "積み上げ棒グラフの推移",
+          "question": "どの政党にいくら集まっているのか。選挙の年は増えるのか",
+          "title_en": "The flow of political money",
+          "combination_en": "Political funds income/spending × party / year",
+          "chart_en": "Stacked bar chart over time",
+          "question_en": "How much does each party raise? Does it rise in election years?"
+        },
+        {
+          "title": "選挙結果の移り変わり",
+          "combination": "得票率 × 政党 × 選挙年",
+          "chart": "長期推移の折れ線",
+          "question": "政党の力関係はどう変わってきたのか",
+          "title_en": "How election results have shifted",
+          "combination_en": "Vote share × party × election year",
+          "chart_en": "Long-run line chart",
+          "question_en": "How has the balance between parties changed?"
+        }
+      ]
     },
     {
       "id": "1-17",
@@ -1562,7 +1628,29 @@
       "key_detail_en": "Not required, free. Explicit mention of whether personal use is permitted is unconfirmed (publicly available without a key).",
       "muse_outlook_en": "High (registration only).",
       "notes_en": "",
-      "hosting": "hosted"
+      "hosting": "hosted",
+      "combos": [
+        {
+          "title": "世界の山・川・都市ランキング",
+          "combination": "標高・長さ・人口などの数値 × 場所",
+          "chart": "横棒グラフのランキング",
+          "question": "世界で一番高い山、長い川、人口の多い都市はどこか",
+          "title_en": "World rankings of mountains, rivers, cities",
+          "combination_en": "Height / length / population × place",
+          "chart_en": "Horizontal bar ranking",
+          "question_en": "What are the tallest mountain, longest river, most populous city?"
+        },
+        {
+          "title": "有名人のつながり",
+          "combination": "人物 × 師弟・家族・所属の関係",
+          "chart": "関係図（ネットワーク）",
+          "question": "この人は誰とつながっているのか",
+          "title_en": "Connections between famous people",
+          "combination_en": "Person × teacher, family, affiliation links",
+          "chart_en": "Relationship diagram (network)",
+          "question_en": "Who is this person connected to?"
+        }
+      ]
     },
     {
       "id": "2-8",
@@ -2075,7 +2163,29 @@
       "key_detail_en": "Not required; publicly available free of charge. No explicit statement of personal-use terms has been confirmed.",
       "muse_outlook_en": "Remote registration only.",
       "notes_en": "",
-      "hosting": "both"
+      "hosting": "both",
+      "combos": [
+        {
+          "title": "国の豊かさ比べ",
+          "combination": "一人当たりGDP × 人口",
+          "chart": "散布図（点の大きさは人口）",
+          "question": "人口の多い国は豊かなのか。日本の位置はどこか",
+          "title_en": "Comparing countries' wealth",
+          "combination_en": "GDP per capita × population",
+          "chart_en": "Scatter plot (dot size = population)",
+          "question_en": "Are populous countries rich? Where does Japan sit?"
+        },
+        {
+          "title": "貧困率の移り変わり",
+          "combination": "貧困率 × 年（国ごと）",
+          "chart": "長期推移の折れ線",
+          "question": "どの国で貧困が減り、どの国で増えたのか",
+          "title_en": "How poverty rates have moved",
+          "combination_en": "Poverty rate × year (by country)",
+          "chart_en": "Long-run line chart",
+          "question_en": "Where has poverty fallen, and where has it risen?"
+        }
+      ]
     },
     {
       "id": "3-3",
@@ -2271,7 +2381,29 @@
       "key_detail_en": "Not required; publicly available free of charge. No explicit statement of personal-use terms has been confirmed.",
       "muse_outlook_en": "Remote registration only.",
       "notes_en": "",
-      "hosting": "both"
+      "hosting": "both",
+      "combos": [
+        {
+          "title": "SDGsの進み具合を国比べ",
+          "combination": "SDGs指標（貧困・教育・健康など）× 国",
+          "chart": "横棒グラフのランキング",
+          "question": "日本はどの目標で進んでいて、どれで遅れているのか",
+          "title_en": "Comparing SDG progress by country",
+          "combination_en": "SDG indicators (poverty, education, health…) × country",
+          "chart_en": "Horizontal bar ranking",
+          "question_en": "On which goals is Japan ahead, and on which behind?"
+        },
+        {
+          "title": "男女の差を見る",
+          "combination": "同じ指標の男女別内訳 × 年",
+          "chart": "2本の折れ線の推移",
+          "question": "男女の差は縮まっているのか",
+          "title_en": "Seeing the gender gap",
+          "combination_en": "Same indicator split by sex × year",
+          "chart_en": "Two-line trend chart",
+          "question_en": "Is the gap between men and women closing?"
+        }
+      ]
     },
     {
       "id": "3-7",
@@ -2420,7 +2552,39 @@
       "key_detail_en": "Not required; publicly available free of charge. OWID outputs are CC BY 4.0, but the terms of the original data provider may take precedence. No explicit statement of personal-use terms has been confirmed.",
       "muse_outlook_en": "Remote registration only.",
       "notes_en": "",
-      "hosting": "both"
+      "hosting": "both",
+      "combos": [
+        {
+          "title": "豊かさと格差を一枚で",
+          "combination": "一人当たりGDP × ジニ係数",
+          "chart": "散布図（横軸は対数）",
+          "question": "豊かな国ほど平等なのか。日本は世界のどこにいるのか",
+          "title_en": "Wealth and inequality on one page",
+          "combination_en": "GDP per capita × Gini coefficient",
+          "chart_en": "Scatter plot (log scale on the horizontal axis)",
+          "question_en": "Are richer countries more equal? Where does Japan sit?"
+        },
+        {
+          "title": "極度の貧困はどれだけ減ったか",
+          "combination": "1日3ドル未満で暮らす人の割合 × 年（1963年から）",
+          "chart": "長期推移の折れ線（国・地域ごと）",
+          "question": "貧困は本当に減っているのか。どの地域が取り残されているのか",
+          "title_en": "How far has extreme poverty fallen?",
+          "combination_en": "Share living on under $3 a day × year (from 1963)",
+          "chart_en": "Long-run line chart by country or region",
+          "question_en": "Is poverty really falling? Which regions are being left behind?"
+        },
+        {
+          "title": "豊かさと長生き",
+          "combination": "一人当たりGDP × 平均寿命",
+          "chart": "散布図（横軸は対数）",
+          "question": "豊かになれば長生きできるのか。どこから頭打ちになるのか",
+          "title_en": "Wealth and long life",
+          "combination_en": "GDP per capita × life expectancy",
+          "chart_en": "Scatter plot (log scale on the horizontal axis)",
+          "question_en": "Does getting richer mean living longer? Where does it level off?"
+        }
+      ]
     },
     {
       "id": "3-10",

@@ -487,8 +487,11 @@ function card(i) {
 
 function render() {
   const shown = state.items.filter((i) => matches(i, false));
-  const hidden = $("advanced").checked ? 0
+  let hidden = $("advanced").checked ? 0
     : state.items.filter((i) => i.entry_level !== "instant" && matches(i, true)).length;
+  if (!shown.length && !hidden && !$("advanced").checked) {
+    hidden = state.items.filter((i) => i.entry_level !== "instant").length;
+  }
   $("list").innerHTML = shown.slice(0, 500).map(card).join("");
   $("empty").hidden = shown.length > 0;
   if (!shown.length) $("empty").innerHTML = emptySuggestions();
